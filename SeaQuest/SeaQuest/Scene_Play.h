@@ -72,6 +72,7 @@ private:
 	void                                            sViewMovement(sf::Time dt);         // moves the world view accordingly to player movements
 	void                                            sAdjustPlayer();                    // keeps player in bounds
 	void                                            sAdjustPlayerTexture();             // change player texture to face left and right properly
+	void                                            sAdjustDiverTexture();              // change diver texture to face left and right properly
 	void                                            sAdjustSharkSwimming();             // makes every shark swimm 
 	void                                            sUpdateOxygenLevel(sf::Time dt);    // lower or raises oxygen level accordingly to submerging or getting to surface
 	void                                            sDrawOxygenBar(sf::Color);          // draws Oxygen bar, diver count, and the game name on top left corner

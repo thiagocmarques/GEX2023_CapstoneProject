@@ -27,8 +27,7 @@ class HighScoreList {
 private:
     std::vector<HScore>     highScores;
 
-    const std::string       DEFAULT_JSON_FILENAME{ "../highscores.json" };
-
+    std::string             getDefaultFilePath() const;
     bool                    compare_scores(const HScore& a, const HScore& b);
 public:
 

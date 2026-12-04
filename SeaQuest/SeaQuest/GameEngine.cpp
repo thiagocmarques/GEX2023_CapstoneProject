@@ -41,8 +41,8 @@ GameEngine::GameEngine(const std::string& configPath)
 	
 
 	sf::Image icon;
-	icon.loadFromFile("../assets/media/bkg/nbccLogo.png");
-	m_window.setIcon(icon.getSize().x, icon.getSize().y, icon.getPixelsPtr());
+	if (icon.loadFromFile("assets/media/bkg/nbccLogo.png"))
+		m_window.setIcon(icon.getSize().x, icon.getSize().y, icon.getPixelsPtr());
 
 	createFactories();
 	createMenu();

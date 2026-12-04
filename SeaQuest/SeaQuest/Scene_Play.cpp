@@ -184,6 +184,7 @@ void Scene_Play::sAdjustPlayer()
 
 void Scene_Play::sAdjustPlayerTexture()
 {
+	// Player
 	if (m_player->hasComponent<CState>()
 		&& m_player->hasComponent<CTransform>()) {
 
@@ -209,6 +210,32 @@ void Scene_Play::sAdjustPlayerTexture()
 
 				pSprite.setTexture(m_game->assets().getTexture(txture));
 			}
+		}
+
+	}
+}
+
+void Scene_Play::sAdjustDiverTexture()
+{
+	// Divers
+	for (auto diver : m_entityManager.getEntities(EntityType::DIVER)) {
+
+		auto diverVel = diver->getComponent<CTransform>().vel;
+
+		bool isHeadingLeft = (diverVel.x < 0.0f ? true : false);
+		auto& tfmHeadingLeft = diver->getComponent<CTransform>().headingLeft;
+
+		if (isHeadingLeft != tfmHeadingLeft) { // change the texture only if the direction has changed 
+			tfmHeadingLeft = isHeadingLeft;
+
+			auto& diverSprite = diver->getComponent<CSprite>().sprite;
+			std::string txture = diver->getComponent<CSprite>().baseSpriteName;
+			if (tfmHeadingLeft)
+				txture += "L";
+			else
+				txture += "R";
+
+			diverSprite.setTexture(m_game->assets().getTexture(txture));
 		}
 
 	}
@@ -496,7 +523,6 @@ void Scene_Play::sCollisions()
 				}
 			}
 		}
-
 	}
 
 	// collisions between player bullets and enemies
@@ -537,6 +563,62 @@ void Scene_Play::sCollisions()
 						SoundPlayer::getInstance().play("KillShark");
 					}
 				}
+			}
+		}
+	}
+
+
+	// collisions between divers and sharks and enemysubs
+	for (auto diver : m_entityManager.getEntities(EntityType::DIVER)) {
+		// only check collisions if the diver is inside the View
+		if (isNttInsideBounds(diver)) {
+			auto isColliding = false;
+			if (diver->hasComponent<CTransform>()
+				&& diver->hasComponent<CCollision>()) {
+
+				auto diverPos = diver->getComponent<CTransform>().pos;
+				auto diverCr = diver->getComponent<CCollision>().radius;
+				auto& diverVelX = diver->getComponent<CTransform>().vel.x;
+				auto& diverOrigVelX = diver->getComponent<CTransform>().originalVel.x;
+
+				for (auto enemySub : m_entityManager.getEntities(EntityType::ENEMY_SUB)) {
+					if (enemySub->hasComponent<CTransform>()
+						&& enemySub->hasComponent<CCollision>()) {
+
+						auto enemySubPos = enemySub->getComponent<CTransform>().pos;
+						auto enemySubCr = enemySub->getComponent<CCollision>().radius;
+						auto enemySubVel = enemySub->getComponent<CTransform>().vel;
+
+						if (dist(enemySubPos, diverPos) < (enemySubCr + diverCr)) {
+							if (diverVelX != enemySubVel.x) {
+								diverOrigVelX = diverVelX;
+								diverVelX = enemySubVel.x;
+							}
+							isColliding = true;
+						}
+					}
+				}
+
+				for (auto shark : m_entityManager.getEntities(EntityType::SHARK)) {
+					if (shark->hasComponent<CTransform>()
+						&& shark->hasComponent<CCollision>()) {
+
+						auto sharkPos = shark->getComponent<CTransform>().pos;
+						auto sharkCr = shark->getComponent<CCollision>().radius;
+						auto sharkVel = shark->getComponent<CTransform>().vel;
+
+						if (dist(sharkPos, diverPos) < (sharkCr + diverCr)) {
+							if (diverVelX != sharkVel.x) {
+								diverOrigVelX = diverVelX;
+								diverVelX = sharkVel.x;
+							}
+							isColliding = true;
+						}
+					}
+				}
+
+				if (!isColliding)
+					diverVelX = diverOrigVelX;
 			}
 		}
 	}
@@ -1128,7 +1210,7 @@ void Scene_Play::askPlayerName()
 	inputText.setFillColor(sf::Color::Black);
 
 	sf::RectangleShape inputBox(sf::Vector2f(600.f, 50.f));
-	inputBox.setFillColor(sf::Color(122,122,122,122));
+	inputBox.setFillColor(sf::Color(122, 122, 122, 122));
 	inputBox.setOutlineThickness(2.f);
 	inputBox.setOutlineColor(sf::Color::Black);
 	auto centerX = bounds.left + bounds.width / 2.f;
@@ -1163,7 +1245,6 @@ void Scene_Play::update(sf::Time dt)
 
 	sAdjustPlayer();										// adjust player inside the world bounds
 	sMovement(dt);											// adjust every entity movement
-	sAdjustPlayerTexture();									// change player texture according to its direction
 	sAdjustSharkSwimming();									// makes sharks to swim in a SIN-FORMAT path
 	sUpdateOxygenLevel(dt);									// update the oxygen level according to player position (surface/sumerged)
 	lowOxygenWarning();										// plays warning sound if the oxygen level is below a certain amount
@@ -1176,6 +1257,8 @@ void Scene_Play::update(sf::Time dt)
 		spawnSharks();										// randomly spawn sharks
 	}
 	sCollisions();											// collision detection mechanism
+	sAdjustPlayerTexture();									// change player texture according to its direction
+	sAdjustDiverTexture();									// change diver texture according to its direction
 	sGunUpdate(dt);											// update for entities that have CGun Component
 	sAnimation(dt);											// update for entities that have CAnimation Component
 	checkExtraLife();										// check if player got a certain amount of points or its multiple to get an extra life
@@ -1451,6 +1534,7 @@ void Scene_Play::spawnDivers()
 
 			std::stringstream baseTextureName;
 			baseTextureName << "Diver" << texture(rng);
+			auto baseSpriteName = baseTextureName.str();
 			if (headingLeft) baseTextureName << 'L'; else baseTextureName << 'R';
 
 			auto textureName = baseTextureName.str();
@@ -1460,6 +1544,9 @@ void Scene_Play::spawnDivers()
 			diver->addComponent<CSprite>(m_game->assets().getTexture(textureName));
 			diver->addComponent<CCollision>(50);
 			diver->getComponent<CTransform>().currentLane = lane;
+			diver->getComponent<CTransform>().originalVel = vel;
+			diver->getComponent<CTransform>().headingLeft = headingLeft;
+			diver->getComponent<CSprite>().baseSpriteName = baseSpriteName;
 		}
 	}
 }

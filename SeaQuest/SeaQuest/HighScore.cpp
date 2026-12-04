@@ -12,12 +12,36 @@
 
 #include "HighScore.h"
 #include "json.h"
-#include <iostream>
+#include <algorithm>
+#include <cctype>
+#include <filesystem>
 #include <fstream>
+#include <iomanip>
+#include <iostream>
 #include <sstream>
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
 #include <Windows.h>
+#include <ShlObj.h>
 
 using json = nlohmann::json;
+
+std::string HighScoreList::getDefaultFilePath() const
+{
+	namespace fs = std::filesystem;
+
+	PWSTR appDataPath = nullptr;
+	if (SUCCEEDED(SHGetKnownFolderPath(FOLDERID_RoamingAppData, 0, nullptr, &appDataPath)) && appDataPath != nullptr) {
+		fs::path dir = fs::path(appDataPath) / L"SeaQuest";
+		CoTaskMemFree(appDataPath);
+		std::error_code ec;
+		fs::create_directories(dir, ec);
+		return (dir / "highscores.json").string();
+	}
+
+	return "highscores.json";
+}
 
 bool HighScoreList::compare_scores(const HScore& a, const HScore& b)
 {
@@ -59,13 +83,18 @@ void HighScoreList::saveToFile(std::string filename)
 		};
 		j.push_back(obj);
 	}
-	std::ofstream file(filename);
+	std::filesystem::path outPath(filename);
+	if (outPath.has_parent_path()) {
+		std::error_code ec;
+		std::filesystem::create_directories(outPath.parent_path(), ec);
+	}
+	std::ofstream file(outPath);
 	file << std::setw(4) << j;
 }
 
 void HighScoreList::saveToFile()
 {
-	saveToFile(DEFAULT_JSON_FILENAME);
+	saveToFile(getDefaultFilePath());
 }
 
 void HighScoreList::loadFromFile(std::string filename)
@@ -108,7 +137,7 @@ void HighScoreList::loadFromFile(std::string filename)
 
 void HighScoreList::loadFromFile()
 {
-	loadFromFile(DEFAULT_JSON_FILENAME);
+	loadFromFile(getDefaultFilePath());
 }
 
 std::vector<HScore> HighScoreList::getHighScores() const
@@ -161,7 +190,8 @@ std::string HighScoreList::clean_string(const std::string& str)
 {
 	std::string result;
 	std::copy_if(str.begin(), str.end(), std::back_inserter(result), [](char c) {
-		return std::isalnum(c) || std::isspace(c);
+		unsigned char uc = static_cast<unsigned char>(c);
+		return std::isalnum(uc) || std::isspace(uc);
 		});
 	return result;
 

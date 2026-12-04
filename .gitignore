@@ -350,3 +350,8 @@ MigrationBackup/
 .ionide/
 
 highscores.json
+
+# CMake and installer build outputs
+build/
+dist/
+*.msi

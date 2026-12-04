@@ -33,6 +33,7 @@ struct CDivers : public Component {
 
 struct CSprite : public Component {
     sf::Sprite sprite;
+    std::string baseSpriteName;
 
     CSprite() = default;
 
