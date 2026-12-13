@@ -198,17 +198,11 @@ void Scene_Play::sAdjustPlayerTexture()
 		auto& tfmHeadingLeft = m_player->getComponent<CTransform>().headingLeft;
 
 		if (playerState.state != State::DEAD) {
-			if (isHeadingLeft != tfmHeadingLeft) { // change the texture only if the direction has changed 
+			if (isHeadingLeft != tfmHeadingLeft) { // change the animation only if the direction has changed 
 				tfmHeadingLeft = isHeadingLeft;
 
-				auto& pSprite = m_player->getComponent<CSprite>().sprite;
-				std::string txture = "Sub01";
-				if (tfmHeadingLeft)
-					txture += "L";
-				else
-					txture += "R";
-
-				pSprite.setTexture(m_game->assets().getTexture(txture));
+				std::string animName = tfmHeadingLeft ? "Sub01L" : "Sub01R";
+				m_player->addComponent<CAnimation>(m_game->assets().getAnimation(animName));
 			}
 		}
 
@@ -877,7 +871,7 @@ void Scene_Play::createBullet(NttPtr ntt)
 {
 
 	if (ntt->hasComponent<CTransform>()
-		&& ntt->hasComponent<CSprite>()) {
+		&& (ntt->hasComponent<CSprite>() || ntt->hasComponent<CAnimation>())) {
 
 		auto facingLeft = ntt->getComponent<CTransform>().headingLeft;
 		auto nttPos = ntt->getComponent<CTransform>().pos;
@@ -997,12 +991,11 @@ void Scene_Play::checkIfDead()
 
 	if (m_player->hasComponent<CState>()
 		&& m_player->hasComponent<CTransform>()
-		&& m_player->hasComponent<CSprite>()
+		&& (m_player->hasComponent<CSprite>() || m_player->hasComponent<CAnimation>())
 		&& m_player->isActive()
 		) {
 		auto& pState = m_player->getComponent<CState>();
 		auto& pTfm = m_player->getComponent<CTransform>();
-		auto& pSprite = m_player->getComponent<CSprite>().sprite;
 
 		if (pState.state == State::DEAD) {
 			if (timeSinceLastRestart == sf::Time::Zero)
@@ -1012,12 +1005,19 @@ void Scene_Play::checkIfDead()
 			timeSinceLastRestart += elapsedTime;
 
 			if (timeSinceLastRestart < sf::seconds(PLR_DEAD_SOUND_LENGTH)) {
+				if (m_player->hasComponent<CAnimation>())
+					m_player->removeComponent<CAnimation>();
+
 				std::uniform_int_distribution left(0, 2); // first 3 indexes are sub facing-left textures
 				std::uniform_int_distribution right(3, 5); // last 3 indexes are sub facing-right textures
-				if (pTfm.headingLeft)
-					pSprite.setTexture(deadSubTxtreMap.at(left(rng)));
+				const auto& deadTexture = pTfm.headingLeft
+					? deadSubTxtreMap.at(left(rng))
+					: deadSubTxtreMap.at(right(rng));
+
+				if (!m_player->hasComponent<CSprite>())
+					m_player->addComponent<CSprite>(deadTexture);
 				else
-					pSprite.setTexture(deadSubTxtreMap.at(right(rng)));
+					m_player->getComponent<CSprite>().sprite.setTexture(deadTexture);
 			}
 			else {
 				m_player->destroy();
@@ -1504,8 +1504,8 @@ void Scene_Play::spawnPlayer()
 		sf::Vector2f(0.f, 0.f),
 		0, 0);
 
-	m_player->addComponent<CSprite>(m_game->assets().getTexture("Sub01L"));
-	auto playerWidth = m_player->getComponent<CSprite>().sprite.getLocalBounds().width;
+	m_player->addComponent<CAnimation>(m_game->assets().getAnimation("Sub01L"));
+	auto playerWidth = m_player->getComponent<CAnimation>().animation.getSprite().getLocalBounds().width;
 	m_player->addComponent<CCollision>(playerWidth / 2.f * 0.65f);	// 65% of player texture width
 	m_player->addComponent<CInput>();
 	m_player->addComponent<COxygen>().oxygenLvl = 1.f;
@@ -1746,12 +1746,12 @@ void Scene_Play::drawVirtualLanes()
 bool Scene_Play::isNttInsideBounds(NttPtr ntt)
 {
 	if (ntt->hasComponent<CTransform>()
-		&& ntt->hasComponent<CSprite>()) {
+		&& (ntt->hasComponent<CSprite>() || ntt->hasComponent<CAnimation>())) {
 
 		auto nttTfm = ntt->getComponent<CTransform>();
-		auto nttSprite = ntt->getComponent<CSprite>().sprite;
-
-		auto nttHalfWidth = nttSprite.getLocalBounds().width / 2.f;
+		auto nttHalfWidth = ntt->hasComponent<CSprite>()
+			? ntt->getComponent<CSprite>().sprite.getLocalBounds().width / 2.f
+			: ntt->getComponent<CAnimation>().animation.getSprite().getLocalBounds().width / 2.f;
 
 		auto nttLeftBound = nttTfm.pos.x - nttHalfWidth;
 		auto nttRightBound = nttTfm.pos.x + nttHalfWidth;

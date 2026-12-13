@@ -3,9 +3,7 @@ name: Build SeaQuest Windows Installer
 on:
   push:
     branches:
-      - main
-      - Release
-      - V1.000
+      - '**'
     tags:
       - 'v*'
   workflow_dispatch:

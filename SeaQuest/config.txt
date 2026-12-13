@@ -48,13 +48,18 @@ Texture Shark2R		assets/media/sprites/shark2R.png
 Texture Shark3L		assets/media/sprites/shark3L.png
 Texture Shark3R		assets/media/sprites/shark3R.png
 Texture fish		assets/media/animation/fish.png
+Texture Sub01L_Anim	assets/media/animation/submarine01L.png
+Texture Sub01R_Anim	assets/media/animation/submarine01R.png
 
 #JSON
 JSON                assets/media/animation/fish.json
+JSON                assets/media/animation/submarine01.json
 
 # Animations
 # Animation    Name           Texture     Speed   Repeats
  Animation     fish	      fish	   6       yes
+ Animation     Sub01L         Sub01L_Anim  18      yes
+ Animation     Sub01R         Sub01R_Anim  18      yes
 # Animation       explosion       Entities    12       no
 # Animation    --------       Entities     12       no
 
