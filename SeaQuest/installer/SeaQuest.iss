@@ -5,6 +5,10 @@
   #define AppVersion "1.0.0"
 #endif
 
+#ifndef NumericVersion
+  #define NumericVersion "1.0.0.0"
+#endif
+
 #ifndef SourceDir
   #define SourceDir "..\dist\SeaQuest"
 #endif
@@ -24,6 +28,8 @@ AppId={{8F6B2C1A-4D3E-4A9B-9E71-5C8D3E2F1A04}
 AppName={#AppName}
 AppVersion={#AppVersion}
 AppVerName={#AppName} {#AppVersion}
+VersionInfoVersion={#NumericVersion}
+VersionInfoTextVersion={#AppVersion}
 AppPublisher={#AppPublisher}
 AppPublisherURL={#AppURL}
 AppSupportURL={#AppURL}

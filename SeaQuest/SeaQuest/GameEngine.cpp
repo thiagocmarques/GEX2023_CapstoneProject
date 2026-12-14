@@ -17,6 +17,8 @@
 
 #include <fstream>
 #include <iostream>
+#include <stdexcept>
+#include "json.h"
 
 #include "Scene_Menu.h"
 #include "Scene_Settings.h"
@@ -35,13 +37,13 @@ GameEngine::GameEngine(const std::string& configPath)
 	
 	sf::VideoMode desktop = sf::VideoMode::getDesktopMode();
 	if (desktop.getDesktopMode() == sf::VideoMode(m_windowSize.x, m_windowSize.y))
-		m_window.create(desktop, "GEX 2023 - Final Project - SeaQuest", sf::Style::Fullscreen);
+		m_window.create(desktop, m_windowTitle, sf::Style::Fullscreen);
 	else
-		m_window.create(sf::VideoMode(m_windowSize.x, m_windowSize.y), "GEX 2023 - Final Project - SeaQuest", sf::Style::Titlebar | sf::Style::Close);
+		m_window.create(sf::VideoMode(m_windowSize.x, m_windowSize.y), m_windowTitle, sf::Style::Titlebar | sf::Style::Close);
 	
 
 	sf::Image icon;
-	if (icon.loadFromFile("assets/media/bkg/nbccLogo.png"))
+	if (!m_iconPath.empty() && icon.loadFromFile(m_iconPath))
 		m_window.setIcon(icon.getSize().x, icon.getSize().y, icon.getPixelsPtr());
 
 	createFactories();
@@ -56,42 +58,34 @@ GameEngine::GameEngine(const std::string& configPath)
 
 void GameEngine::init(const std::string& configPath)
 {
-	std::ifstream config(configPath);
-	if (config.fail()) {
-		std::cerr << "Open file " << configPath << " failed\n";
-		config.close();
-		exit(1);
+	using json = nlohmann::json;
+
+	std::ifstream configFile(configPath);
+	if (!configFile.is_open()) {
+		throw std::runtime_error("Could not open config file: " + configPath);
 	}
 
-	std::string token{ "" };
-	config >> token;
-	while (config) {
-		if (token == "#") {
-			std::string tmp;
-			std::getline(config, tmp);
-			std::cout << tmp << "\n";
-		}
-		else if (token == "Window") {
-			config >> m_windowSize.x >> m_windowSize.y;
-		}
-		else if (token == "Sound") {
-			std::string key;
-			std::string path;
-			config >> key >> path;
+	json config = json::parse(configFile);
 
-			SoundPlayer::getInstance().loadBuffer(key, path);
-		}
-		else if (token == "Music") {
-			std::string key;
-			std::string path;
-			config >> key >> path;
-
-			MusicPlayer::getInstance().loadMusicFilenames(key, path);
-		}
-		config >> token;
+	if (config.contains("window") && config["window"].is_object()) {
+		const auto& win = config["window"];
+		m_windowSize.x = win.value("width", m_windowSize.x);
+		m_windowSize.y = win.value("height", m_windowSize.y);
+		m_windowTitle = win.value("title", m_windowTitle);
+		m_iconPath = win.value("icon", m_iconPath);
 	}
 
-	config.close();
+	if (config.contains("sounds") && config["sounds"].is_object()) {
+		for (const auto& [key, path] : config["sounds"].items()) {
+			SoundPlayer::getInstance().loadBuffer(key, path.get<std::string>());
+		}
+	}
+
+	if (config.contains("music") && config["music"].is_object()) {
+		for (const auto& [key, path] : config["music"].items()) {
+			MusicPlayer::getInstance().loadMusicFilenames(key, path.get<std::string>());
+		}
+	}
 }
 
 

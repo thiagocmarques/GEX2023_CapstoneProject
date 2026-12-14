@@ -27,10 +27,7 @@ private:
     void                addFont(const std::string& fontName, 
                                 const std::string& path);
 
-    void                loadFonts(const std::string& path);
-    void                loadTextures(const std::string& path);
-    void                loadJson(const std::string& path);
-    void                loadAnimations(const std::string& path);
+    void                loadSpriteSheet(const std::string& path);
 
 
 

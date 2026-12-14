@@ -13,14 +13,53 @@
 #include "Assets.h"
 #include <fstream>
 #include <iostream>
+#include <stdexcept>
 #include "json.h"
 
 void Assets::loadFromFile(const std::string& path)
 {
-    loadFonts(path);
-    loadTextures(path);
-    loadJson(path);
-    loadAnimations(path);
+    using json = nlohmann::json;
+
+    std::ifstream confFile(path);
+    if (!confFile.is_open()) {
+        throw std::runtime_error("Could not open config file: " + path);
+    }
+
+    json config = json::parse(confFile);
+
+    if (config.contains("fonts") && config["fonts"].is_object()) {
+        for (const auto& [name, fontPath] : config["fonts"].items()) {
+            addFont(name, fontPath.get<std::string>());
+        }
+    }
+
+    if (config.contains("textures") && config["textures"].is_object()) {
+        for (const auto& [name, texPath] : config["textures"].items()) {
+            addTexture(name, texPath.get<std::string>());
+        }
+    }
+
+    if (config.contains("spriteSheets") && config["spriteSheets"].is_array()) {
+        for (const auto& sheetPath : config["spriteSheets"]) {
+            loadSpriteSheet(sheetPath.get<std::string>());
+        }
+    }
+
+    if (config.contains("animations") && config["animations"].is_object()) {
+        for (const auto& [name, animCfg] : config["animations"].items()) {
+            std::string texture = animCfg.at("texture").get<std::string>();
+            float speed = animCfg.at("speed").get<float>();
+            bool repeat = animCfg.value("repeats", true);
+
+            Animation a(name,
+                getTexture(texture),
+                m_frameSets.at(name),
+                sf::seconds(1.f / speed),
+                repeat);
+
+            m_animationMap[name] = a;
+        }
+    }
 }
 
 
@@ -41,7 +80,6 @@ void Assets::addFont(const std::string& fontName, const std::string& path)
 
 const sf::Texture& Assets::getTexture(const std::string& textureName) const
 {
-    // assert(m_textureMap.contains(textureName)); not required .at() throws out_of_range excpt
     return m_textureMap.at(textureName);
 }
 
@@ -51,7 +89,8 @@ const sf::Font& Assets::getFont(const std::string& fontName) const
 }
 
 
-void Assets::addTexture(const std::string& textureName, const std::string& path, bool smooth) {
+void Assets::addTexture(const std::string& textureName, const std::string& path, bool smooth)
+{
     m_textureMap[textureName] = sf::Texture();
     if (!m_textureMap[textureName].loadFromFile(path))
     {
@@ -66,165 +105,35 @@ void Assets::addTexture(const std::string& textureName, const std::string& path,
 }
 
 
-void Assets::loadFonts(const std::string& path) {
-    // Read Config file
-    std::ifstream confFile(path);
-    if (confFile.fail())
-    {
-        std::cerr << "Open file: " << path << " failed\n";
-        confFile.close();
-        exit(1);
+void Assets::loadSpriteSheet(const std::string& path)
+{
+    using json = nlohmann::json;
+
+    std::ifstream f(path);
+    if (!f.is_open()) {
+        throw std::runtime_error("Could not open sprite sheet JSON: " + path);
     }
 
-    std::string token{ "" };
-    confFile >> token;
-    while (confFile)
-    {
-        if (token == "Font")
-        {
-            std::string name, path;
-            confFile >> name >> path;
-            addFont(name, path);
-        }
-        else
-        {
-            // ignore rest of line and continue
-            std::string buffer;
-            std::getline(confFile, buffer);
-        }
-        confFile >> token;
+    json data = json::parse(f).at("frames");
+
+    for (const auto& i : data) {
+        std::string tmp = i.at("filename").get<std::string>();
+        std::string::size_type n = tmp.find(" (");
+        if (n == std::string::npos)
+            n = tmp.find(".png");
+
+        auto ir = sf::IntRect(
+            i["frame"]["x"].get<int>(),
+            i["frame"]["y"].get<int>(),
+            i["frame"]["w"].get<int>(),
+            i["frame"]["h"].get<int>());
+
+        m_frameSets[tmp.substr(0, n)].push_back(ir);
     }
-    confFile.close();
 }
 
 
-void Assets::loadTextures(const std::string& path) {
-    // Read Config file
-    std::ifstream confFile(path);
-    if (confFile.fail())
-    {
-        std::cerr << "Open file: " << path << " failed\n";
-        confFile.close();
-        exit(1);
-    }
-
-    std::string token{ "" };
-    confFile >> token;
-    while (confFile)
-    {
-        if (token == "Texture")
-        {
-            std::string name, path;
-            confFile >> name >> path;
-            addTexture(name, path);
-        }
-        else
-        {
-            // ignore rest of line and continue
-            std::string buffer;
-            std::getline(confFile, buffer);
-        }
-        confFile >> token;
-    }
-    confFile.close();
-
-}
-
-
-void Assets::loadJson(const std::string& path) {
-    // Read Config file
-    std::ifstream confFile(path);
-    if (confFile.fail())
-    {
-        std::cerr << "Open file: " << path << " failed\n";
-        confFile.close();
-        exit(1);
-    }
-
-    std::string token{ "" };
-    confFile >> token;
-    while (confFile)
-    {
-        if (token == "JSON")
-        {
-            using json = nlohmann::json;
-        
-            std::string  path;
-            confFile >> path;
-        
-            // read the FrameSets from the json file
-            std::ifstream f(path);
-            json data = json::parse(f)["frames"];
-        
-            for (auto i : data) {
-        
-                // clean up animation name
-                std::string tmp = i["filename"];
-                std::string::size_type n = tmp.find(" (");
-                if (n == std::string::npos)
-                    n = tmp.find(".png");
-        
-                // create IntRect for each frame in animation
-                auto ir = sf::IntRect(i["frame"]["x"], i["frame"]["y"],
-                    i["frame"]["w"], i["frame"]["h"]);
-        
-                m_frameSets[tmp.substr(0, n)].push_back(ir);
-            }
-            f.close();
-        }
-        else
-        {
-            // ignore rest of line and continue
-            std::string buffer;
-            std::getline(confFile, buffer);
-        }
-        confFile >> token;
-    }
-    confFile.close();
-
-}
-
-
-void Assets::loadAnimations(const std::string& path) {
-    // Read Config file
-    std::ifstream confFile(path);
-    if (confFile.fail())
-    {
-        std::cerr << "Open file: " << path << " failed\n";
-        confFile.close();
-        exit(1);
-    }
-
-    std::string token{ "" };
-    confFile >> token;
-    while (confFile)
-    {
-        if (token == "Animation")
-        {
-            std::string name, texture, repeat;
-            float speed;
-            confFile >> name >> texture >> speed >> repeat;
-
-            Animation a(name,
-                getTexture(texture),
-                m_frameSets[name],
-                sf::seconds(1 / speed),
-                (repeat == "yes"));
-
-            m_animationMap[name] = a;
-        }
-        else
-        {
-            // ignore rest of line and continue
-            std::string buffer;
-            std::getline(confFile, buffer);
-        }
-        confFile >> token;
-    }
-    confFile.close();
-}
-
-
-const Animation& Assets::getAnimation(const std::string& name) const {
+const Animation& Assets::getAnimation(const std::string& name) const
+{
     return m_animationMap.at(name);
 }

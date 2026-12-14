@@ -36,7 +36,7 @@ namespace {
         DWORD len = GetModuleFileNameW(nullptr, exePathBuf, MAX_PATH);
         if (len > 0 && len < MAX_PATH) {
             fs::path exeDir = fs::path(exePathBuf).parent_path();
-            if (fs::exists(exeDir / "config.txt")) {
+            if (fs::exists(exeDir / "config.json")) {
                 fs::current_path(exeDir);
                 return;
             }
@@ -44,10 +44,10 @@ namespace {
 #endif
 
         fs::path cwd = fs::current_path();
-        if (fs::exists(cwd / "config.txt")) {
+        if (fs::exists(cwd / "config.json")) {
             return;
         }
-        if (fs::exists(cwd.parent_path() / "config.txt")) {
+        if (fs::exists(cwd.parent_path() / "config.json")) {
             fs::current_path(cwd.parent_path());
         }
     }
@@ -57,7 +57,7 @@ int main()
 {
     try {
         configureWorkingDirectory();
-        GameEngine game("config.txt");
+        GameEngine game("config.json");
         game.run();
     }
     catch (const std::exception& e) {

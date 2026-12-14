@@ -1,7 +1,10 @@
 cmake_minimum_required(VERSION 3.20)
 cmake_policy(SET CMP0091 NEW)
 
-project(SeaQuest VERSION 1.0.0 LANGUAGES CXX)
+set(SEAQUEST_VERSION "1.0.0" CACHE STRING "Numeric version (MAJOR.MINOR.PATCH)")
+project(SeaQuest VERSION ${SEAQUEST_VERSION} LANGUAGES CXX)
+
+set(SEAQUEST_VERSION_FULL "${PROJECT_VERSION}" CACHE STRING "Full display version (e.g. 1.0.4-feature-animations)")
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -51,7 +54,12 @@ set(SEAQUEST_SOURCES
 )
 
 if(WIN32)
-    list(APPEND SEAQUEST_SOURCES SeaQuest/SeaQuest.rc)
+    configure_file(
+        "${CMAKE_CURRENT_SOURCE_DIR}/SeaQuest/SeaQuest.rc.in"
+        "${CMAKE_CURRENT_BINARY_DIR}/SeaQuest.rc"
+        @ONLY
+    )
+    list(APPEND SEAQUEST_SOURCES "${CMAKE_CURRENT_BINARY_DIR}/SeaQuest.rc")
 endif()
 
 # WIN32 subsystem hides the black console window behind the game
@@ -89,12 +97,12 @@ if(WIN32)
             "${SFML_OPENAL_DLL}"
             "$<TARGET_FILE_DIR:SeaQuest>"
         COMMAND ${CMAKE_COMMAND} -E copy_if_different
-            "${CMAKE_CURRENT_SOURCE_DIR}/config.txt"
-            "$<TARGET_FILE_DIR:SeaQuest>/config.txt"
+            "${CMAKE_CURRENT_SOURCE_DIR}/config.json"
+            "$<TARGET_FILE_DIR:SeaQuest>/config.json"
         COMMAND ${CMAKE_COMMAND} -E copy_directory
             "${CMAKE_CURRENT_SOURCE_DIR}/assets"
             "$<TARGET_FILE_DIR:SeaQuest>/assets"
-        COMMENT "Copying OpenAL DLL, config.txt, and assets next to SeaQuest.exe"
+        COMMENT "Copying OpenAL DLL, config.json, and assets next to SeaQuest.exe"
     )
 endif()
 
@@ -103,5 +111,5 @@ install(TARGETS SeaQuest RUNTIME DESTINATION .)
 if(WIN32)
     install(FILES "${SFML_OPENAL_DLL}" DESTINATION .)
 endif()
-install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/config.txt" DESTINATION .)
+install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/config.json" DESTINATION .)
 install(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/assets" DESTINATION .)

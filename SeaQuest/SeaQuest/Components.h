@@ -53,6 +53,7 @@ struct CSprite : public Component {
 
 struct CAnimation : public Component {
     Animation   animation;
+    std::string baseAnimName;
 
     CAnimation() = default;
     CAnimation(const Animation& a) : animation(a) {}

@@ -1,0 +1,349 @@
+{
+    "frames":  [
+                   {
+                       "filename":  "Shark2R.png",
+                       "frame":  {
+                                     "x":  0,
+                                     "y":  0,
+                                     "w":  120,
+                                     "h":  80
+                                 },
+                       "rotated":  false,
+                       "trimmed":  false,
+                       "spriteSourceSize":  {
+                                                "x":  0,
+                                                "y":  0,
+                                                "w":  120,
+                                                "h":  80
+                                            },
+                       "sourceSize":  {
+                                          "w":  120,
+                                          "h":  80
+                                      }
+                   },
+                   {
+                       "filename":  "Shark2R.png",
+                       "frame":  {
+                                     "x":  120,
+                                     "y":  0,
+                                     "w":  120,
+                                     "h":  80
+                                 },
+                       "rotated":  false,
+                       "trimmed":  false,
+                       "spriteSourceSize":  {
+                                                "x":  0,
+                                                "y":  0,
+                                                "w":  120,
+                                                "h":  80
+                                            },
+                       "sourceSize":  {
+                                          "w":  120,
+                                          "h":  80
+                                      }
+                   },
+                   {
+                       "filename":  "Shark2R.png",
+                       "frame":  {
+                                     "x":  240,
+                                     "y":  0,
+                                     "w":  120,
+                                     "h":  80
+                                 },
+                       "rotated":  false,
+                       "trimmed":  false,
+                       "spriteSourceSize":  {
+                                                "x":  0,
+                                                "y":  0,
+                                                "w":  120,
+                                                "h":  80
+                                            },
+                       "sourceSize":  {
+                                          "w":  120,
+                                          "h":  80
+                                      }
+                   },
+                   {
+                       "filename":  "Shark2R.png",
+                       "frame":  {
+                                     "x":  360,
+                                     "y":  0,
+                                     "w":  120,
+                                     "h":  80
+                                 },
+                       "rotated":  false,
+                       "trimmed":  false,
+                       "spriteSourceSize":  {
+                                                "x":  0,
+                                                "y":  0,
+                                                "w":  120,
+                                                "h":  80
+                                            },
+                       "sourceSize":  {
+                                          "w":  120,
+                                          "h":  80
+                                      }
+                   },
+                   {
+                       "filename":  "Shark2R.png",
+                       "frame":  {
+                                     "x":  480,
+                                     "y":  0,
+                                     "w":  120,
+                                     "h":  80
+                                 },
+                       "rotated":  false,
+                       "trimmed":  false,
+                       "spriteSourceSize":  {
+                                                "x":  0,
+                                                "y":  0,
+                                                "w":  120,
+                                                "h":  80
+                                            },
+                       "sourceSize":  {
+                                          "w":  120,
+                                          "h":  80
+                                      }
+                   },
+                   {
+                       "filename":  "Shark2R.png",
+                       "frame":  {
+                                     "x":  600,
+                                     "y":  0,
+                                     "w":  120,
+                                     "h":  80
+                                 },
+                       "rotated":  false,
+                       "trimmed":  false,
+                       "spriteSourceSize":  {
+                                                "x":  0,
+                                                "y":  0,
+                                                "w":  120,
+                                                "h":  80
+                                            },
+                       "sourceSize":  {
+                                          "w":  120,
+                                          "h":  80
+                                      }
+                   },
+                   {
+                       "filename":  "Shark2R.png",
+                       "frame":  {
+                                     "x":  720,
+                                     "y":  0,
+                                     "w":  120,
+                                     "h":  80
+                                 },
+                       "rotated":  false,
+                       "trimmed":  false,
+                       "spriteSourceSize":  {
+                                                "x":  0,
+                                                "y":  0,
+                                                "w":  120,
+                                                "h":  80
+                                            },
+                       "sourceSize":  {
+                                          "w":  120,
+                                          "h":  80
+                                      }
+                   },
+                   {
+                       "filename":  "Shark2R.png",
+                       "frame":  {
+                                     "x":  840,
+                                     "y":  0,
+                                     "w":  120,
+                                     "h":  80
+                                 },
+                       "rotated":  false,
+                       "trimmed":  false,
+                       "spriteSourceSize":  {
+                                                "x":  0,
+                                                "y":  0,
+                                                "w":  120,
+                                                "h":  80
+                                            },
+                       "sourceSize":  {
+                                          "w":  120,
+                                          "h":  80
+                                      }
+                   },
+                   {
+                       "filename":  "Shark2L.png",
+                       "frame":  {
+                                     "x":  0,
+                                     "y":  0,
+                                     "w":  120,
+                                     "h":  80
+                                 },
+                       "rotated":  false,
+                       "trimmed":  false,
+                       "spriteSourceSize":  {
+                                                "x":  0,
+                                                "y":  0,
+                                                "w":  120,
+                                                "h":  80
+                                            },
+                       "sourceSize":  {
+                                          "w":  120,
+                                          "h":  80
+                                      }
+                   },
+                   {
+                       "filename":  "Shark2L.png",
+                       "frame":  {
+                                     "x":  120,
+                                     "y":  0,
+                                     "w":  120,
+                                     "h":  80
+                                 },
+                       "rotated":  false,
+                       "trimmed":  false,
+                       "spriteSourceSize":  {
+                                                "x":  0,
+                                                "y":  0,
+                                                "w":  120,
+                                                "h":  80
+                                            },
+                       "sourceSize":  {
+                                          "w":  120,
+                                          "h":  80
+                                      }
+                   },
+                   {
+                       "filename":  "Shark2L.png",
+                       "frame":  {
+                                     "x":  240,
+                                     "y":  0,
+                                     "w":  120,
+                                     "h":  80
+                                 },
+                       "rotated":  false,
+                       "trimmed":  false,
+                       "spriteSourceSize":  {
+                                                "x":  0,
+                                                "y":  0,
+                                                "w":  120,
+                                                "h":  80
+                                            },
+                       "sourceSize":  {
+                                          "w":  120,
+                                          "h":  80
+                                      }
+                   },
+                   {
+                       "filename":  "Shark2L.png",
+                       "frame":  {
+                                     "x":  360,
+                                     "y":  0,
+                                     "w":  120,
+                                     "h":  80
+                                 },
+                       "rotated":  false,
+                       "trimmed":  false,
+                       "spriteSourceSize":  {
+                                                "x":  0,
+                                                "y":  0,
+                                                "w":  120,
+                                                "h":  80
+                                            },
+                       "sourceSize":  {
+                                          "w":  120,
+                                          "h":  80
+                                      }
+                   },
+                   {
+                       "filename":  "Shark2L.png",
+                       "frame":  {
+                                     "x":  480,
+                                     "y":  0,
+                                     "w":  120,
+                                     "h":  80
+                                 },
+                       "rotated":  false,
+                       "trimmed":  false,
+                       "spriteSourceSize":  {
+                                                "x":  0,
+                                                "y":  0,
+                                                "w":  120,
+                                                "h":  80
+                                            },
+                       "sourceSize":  {
+                                          "w":  120,
+                                          "h":  80
+                                      }
+                   },
+                   {
+                       "filename":  "Shark2L.png",
+                       "frame":  {
+                                     "x":  600,
+                                     "y":  0,
+                                     "w":  120,
+                                     "h":  80
+                                 },
+                       "rotated":  false,
+                       "trimmed":  false,
+                       "spriteSourceSize":  {
+                                                "x":  0,
+                                                "y":  0,
+                                                "w":  120,
+                                                "h":  80
+                                            },
+                       "sourceSize":  {
+                                          "w":  120,
+                                          "h":  80
+                                      }
+                   },
+                   {
+                       "filename":  "Shark2L.png",
+                       "frame":  {
+                                     "x":  720,
+                                     "y":  0,
+                                     "w":  120,
+                                     "h":  80
+                                 },
+                       "rotated":  false,
+                       "trimmed":  false,
+                       "spriteSourceSize":  {
+                                                "x":  0,
+                                                "y":  0,
+                                                "w":  120,
+                                                "h":  80
+                                            },
+                       "sourceSize":  {
+                                          "w":  120,
+                                          "h":  80
+                                      }
+                   },
+                   {
+                       "filename":  "Shark2L.png",
+                       "frame":  {
+                                     "x":  840,
+                                     "y":  0,
+                                     "w":  120,
+                                     "h":  80
+                                 },
+                       "rotated":  false,
+                       "trimmed":  false,
+                       "spriteSourceSize":  {
+                                                "x":  0,
+                                                "y":  0,
+                                                "w":  120,
+                                                "h":  80
+                                            },
+                       "sourceSize":  {
+                                          "w":  120,
+                                          "h":  80
+                                      }
+                   }
+               ],
+    "meta":  {
+                 "version":  "1.0",
+                 "format":  "RGBA8888",
+                 "size":  {
+                              "w":  960,
+                              "h":  80
+                          },
+                 "scale":  "1"
+             }
+}

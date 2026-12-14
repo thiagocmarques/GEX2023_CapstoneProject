@@ -33,7 +33,9 @@ using FactoryMap	        = std::map<SceneID, std::function<Sptr()>>;
 class GameEngine
 {
 private:
-    sf::Vector2u            m_windowSize{ 1280, 768 };  
+    sf::Vector2u            m_windowSize{ 1280, 768 };
+    std::string             m_windowTitle{ "GEX 2023 - Final Project - SeaQuest" };
+    std::string             m_iconPath{ "assets/media/bkg/nbccLogo.png" };
     sf::RenderWindow        m_window;
     SceneID                 m_currentScene;
     SceneID                 m_lastScene;

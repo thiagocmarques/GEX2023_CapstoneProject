@@ -3,8 +3,8 @@
 IDI_APP_ICON ICON "seaquest.ico"
 
 VS_VERSION_INFO VERSIONINFO
- FILEVERSION 1,0,0,0
- PRODUCTVERSION 1,0,0,0
+ FILEVERSION @PROJECT_VERSION_MAJOR@,@PROJECT_VERSION_MINOR@,@PROJECT_VERSION_PATCH@,0
+ PRODUCTVERSION @PROJECT_VERSION_MAJOR@,@PROJECT_VERSION_MINOR@,@PROJECT_VERSION_PATCH@,0
  FILEFLAGSMASK 0x3fL
  FILEFLAGS 0x0L
  FILEOS VOS_NT_WINDOWS32
@@ -17,11 +17,11 @@ BEGIN
         BEGIN
             VALUE "CompanyName", "Thiago Marques"
             VALUE "FileDescription", "SeaQuest - NBCC GEX 2023 Capstone Project"
-            VALUE "FileVersion", "1.0.0.0"
+            VALUE "FileVersion", "@SEAQUEST_VERSION_FULL@"
             VALUE "InternalName", "SeaQuest"
             VALUE "OriginalFilename", "SeaQuest.exe"
             VALUE "ProductName", "SeaQuest"
-            VALUE "ProductVersion", "1.0.0.0"
+            VALUE "ProductVersion", "@SEAQUEST_VERSION_FULL@"
         END
     END
     BLOCK "VarFileInfo"

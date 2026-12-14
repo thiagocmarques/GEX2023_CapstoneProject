@@ -1,0 +1,265 @@
+{
+    "frames":  [
+                   {
+                       "filename":  "EnemySub1R.png",
+                       "frame":  {
+                                     "x":  0,
+                                     "y":  0,
+                                     "w":  148,
+                                     "h":  98
+                                 },
+                       "rotated":  false,
+                       "trimmed":  false,
+                       "spriteSourceSize":  {
+                                                "x":  0,
+                                                "y":  0,
+                                                "w":  148,
+                                                "h":  98
+                                            },
+                       "sourceSize":  {
+                                          "w":  148,
+                                          "h":  98
+                                      }
+                   },
+                   {
+                       "filename":  "EnemySub1R.png",
+                       "frame":  {
+                                     "x":  148,
+                                     "y":  0,
+                                     "w":  148,
+                                     "h":  98
+                                 },
+                       "rotated":  false,
+                       "trimmed":  false,
+                       "spriteSourceSize":  {
+                                                "x":  0,
+                                                "y":  0,
+                                                "w":  148,
+                                                "h":  98
+                                            },
+                       "sourceSize":  {
+                                          "w":  148,
+                                          "h":  98
+                                      }
+                   },
+                   {
+                       "filename":  "EnemySub1R.png",
+                       "frame":  {
+                                     "x":  296,
+                                     "y":  0,
+                                     "w":  148,
+                                     "h":  98
+                                 },
+                       "rotated":  false,
+                       "trimmed":  false,
+                       "spriteSourceSize":  {
+                                                "x":  0,
+                                                "y":  0,
+                                                "w":  148,
+                                                "h":  98
+                                            },
+                       "sourceSize":  {
+                                          "w":  148,
+                                          "h":  98
+                                      }
+                   },
+                   {
+                       "filename":  "EnemySub1R.png",
+                       "frame":  {
+                                     "x":  444,
+                                     "y":  0,
+                                     "w":  148,
+                                     "h":  98
+                                 },
+                       "rotated":  false,
+                       "trimmed":  false,
+                       "spriteSourceSize":  {
+                                                "x":  0,
+                                                "y":  0,
+                                                "w":  148,
+                                                "h":  98
+                                            },
+                       "sourceSize":  {
+                                          "w":  148,
+                                          "h":  98
+                                      }
+                   },
+                   {
+                       "filename":  "EnemySub1R.png",
+                       "frame":  {
+                                     "x":  592,
+                                     "y":  0,
+                                     "w":  148,
+                                     "h":  98
+                                 },
+                       "rotated":  false,
+                       "trimmed":  false,
+                       "spriteSourceSize":  {
+                                                "x":  0,
+                                                "y":  0,
+                                                "w":  148,
+                                                "h":  98
+                                            },
+                       "sourceSize":  {
+                                          "w":  148,
+                                          "h":  98
+                                      }
+                   },
+                   {
+                       "filename":  "EnemySub1R.png",
+                       "frame":  {
+                                     "x":  740,
+                                     "y":  0,
+                                     "w":  148,
+                                     "h":  98
+                                 },
+                       "rotated":  false,
+                       "trimmed":  false,
+                       "spriteSourceSize":  {
+                                                "x":  0,
+                                                "y":  0,
+                                                "w":  148,
+                                                "h":  98
+                                            },
+                       "sourceSize":  {
+                                          "w":  148,
+                                          "h":  98
+                                      }
+                   },
+                   {
+                       "filename":  "EnemySub1L.png",
+                       "frame":  {
+                                     "x":  0,
+                                     "y":  0,
+                                     "w":  148,
+                                     "h":  98
+                                 },
+                       "rotated":  false,
+                       "trimmed":  false,
+                       "spriteSourceSize":  {
+                                                "x":  0,
+                                                "y":  0,
+                                                "w":  148,
+                                                "h":  98
+                                            },
+                       "sourceSize":  {
+                                          "w":  148,
+                                          "h":  98
+                                      }
+                   },
+                   {
+                       "filename":  "EnemySub1L.png",
+                       "frame":  {
+                                     "x":  148,
+                                     "y":  0,
+                                     "w":  148,
+                                     "h":  98
+                                 },
+                       "rotated":  false,
+                       "trimmed":  false,
+                       "spriteSourceSize":  {
+                                                "x":  0,
+                                                "y":  0,
+                                                "w":  148,
+                                                "h":  98
+                                            },
+                       "sourceSize":  {
+                                          "w":  148,
+                                          "h":  98
+                                      }
+                   },
+                   {
+                       "filename":  "EnemySub1L.png",
+                       "frame":  {
+                                     "x":  296,
+                                     "y":  0,
+                                     "w":  148,
+                                     "h":  98
+                                 },
+                       "rotated":  false,
+                       "trimmed":  false,
+                       "spriteSourceSize":  {
+                                                "x":  0,
+                                                "y":  0,
+                                                "w":  148,
+                                                "h":  98
+                                            },
+                       "sourceSize":  {
+                                          "w":  148,
+                                          "h":  98
+                                      }
+                   },
+                   {
+                       "filename":  "EnemySub1L.png",
+                       "frame":  {
+                                     "x":  444,
+                                     "y":  0,
+                                     "w":  148,
+                                     "h":  98
+                                 },
+                       "rotated":  false,
+                       "trimmed":  false,
+                       "spriteSourceSize":  {
+                                                "x":  0,
+                                                "y":  0,
+                                                "w":  148,
+                                                "h":  98
+                                            },
+                       "sourceSize":  {
+                                          "w":  148,
+                                          "h":  98
+                                      }
+                   },
+                   {
+                       "filename":  "EnemySub1L.png",
+                       "frame":  {
+                                     "x":  592,
+                                     "y":  0,
+                                     "w":  148,
+                                     "h":  98
+                                 },
+                       "rotated":  false,
+                       "trimmed":  false,
+                       "spriteSourceSize":  {
+                                                "x":  0,
+                                                "y":  0,
+                                                "w":  148,
+                                                "h":  98
+                                            },
+                       "sourceSize":  {
+                                          "w":  148,
+                                          "h":  98
+                                      }
+                   },
+                   {
+                       "filename":  "EnemySub1L.png",
+                       "frame":  {
+                                     "x":  740,
+                                     "y":  0,
+                                     "w":  148,
+                                     "h":  98
+                                 },
+                       "rotated":  false,
+                       "trimmed":  false,
+                       "spriteSourceSize":  {
+                                                "x":  0,
+                                                "y":  0,
+                                                "w":  148,
+                                                "h":  98
+                                            },
+                       "sourceSize":  {
+                                          "w":  148,
+                                          "h":  98
+                                      }
+                   }
+               ],
+    "meta":  {
+                 "version":  "1.0",
+                 "format":  "RGBA8888",
+                 "size":  {
+                              "w":  888,
+                              "h":  98
+                          },
+                 "scale":  "1"
+             }
+}

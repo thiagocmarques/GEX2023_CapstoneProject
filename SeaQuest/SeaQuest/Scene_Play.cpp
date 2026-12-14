@@ -219,17 +219,14 @@ void Scene_Play::sAdjustDiverTexture()
 		bool isHeadingLeft = (diverVel.x < 0.0f ? true : false);
 		auto& tfmHeadingLeft = diver->getComponent<CTransform>().headingLeft;
 
-		if (isHeadingLeft != tfmHeadingLeft) { // change the texture only if the direction has changed 
+		if (isHeadingLeft != tfmHeadingLeft) { // change the animation only if the direction has changed 
 			tfmHeadingLeft = isHeadingLeft;
 
-			auto& diverSprite = diver->getComponent<CSprite>().sprite;
-			std::string txture = diver->getComponent<CSprite>().baseSpriteName;
-			if (tfmHeadingLeft)
-				txture += "L";
-			else
-				txture += "R";
+			std::string baseName = diver->getComponent<CAnimation>().baseAnimName;
+			std::string animName = baseName + (tfmHeadingLeft ? "L" : "R");
 
-			diverSprite.setTexture(m_game->assets().getTexture(txture));
+			diver->addComponent<CAnimation>(m_game->assets().getAnimation(animName));
+			diver->getComponent<CAnimation>().baseAnimName = baseName;
 		}
 
 	}
@@ -240,7 +237,10 @@ void Scene_Play::sAdjustSharkSwimming()
 	for (auto& shark : m_entityManager.getEntities(EntityType::SHARK)) {
 		auto currentLane = shark->getComponent<CTransform>().currentLane;
 		auto initialYPos = MIN_Y_POSITION + currentLane * virtualLaneHeight;
-		auto maxYSwimmingLength = shark->getComponent<CSprite>().sprite.getLocalBounds().height;
+		float spriteHeight = shark->hasComponent<CAnimation>()
+			? shark->getComponent<CAnimation>().animation.getSprite().getLocalBounds().height
+			: shark->getComponent<CSprite>().sprite.getLocalBounds().height;
+		auto maxYSwimmingLength = std::min(spriteHeight, 60.f);
 
 		auto& sharkYVel = shark->getComponent<CTransform>().vel.y;
 		auto sharkYPos = shark->getComponent<CTransform>().pos.y;
@@ -1541,12 +1541,12 @@ void Scene_Play::spawnDivers()
 
 			auto diver = m_entityManager.addEntity(EntityType::DIVER);
 			diver->addComponent<CTransform>(pos, vel, rot);
-			diver->addComponent<CSprite>(m_game->assets().getTexture(textureName));
+			diver->addComponent<CAnimation>(m_game->assets().getAnimation(textureName));
 			diver->addComponent<CCollision>(50);
 			diver->getComponent<CTransform>().currentLane = lane;
 			diver->getComponent<CTransform>().originalVel = vel;
 			diver->getComponent<CTransform>().headingLeft = headingLeft;
-			diver->getComponent<CSprite>().baseSpriteName = baseSpriteName;
+			diver->getComponent<CAnimation>().baseAnimName = baseSpriteName;
 		}
 	}
 }
@@ -1595,7 +1595,7 @@ void Scene_Play::spawnEnemySubs()
 					yPos = MIN_Y_POSITION + newLane * virtualLaneHeight;
 					pos = sf::Vector2f(xPos, yPos);
 					nmeSub->addComponent<CTransform>(pos, vel, headingLeft);
-					nmeSub->addComponent<CSprite>(m_game->assets().getTexture(textureName));
+					nmeSub->addComponent<CAnimation>(m_game->assets().getAnimation(textureName));
 					nmeSub->addComponent<CCollision>(50);
 					nmeSub->addComponent<CGun>(true);
 					nmeSub->getComponent<CGun>().baseBulletType = typeBullet(rng);
@@ -1664,7 +1664,7 @@ void Scene_Play::spawnSharks()
 						// replacing the Shark3R by the Big animated FISH
 						newShark->addComponent<CAnimation>(m_game->assets().getAnimation("fish"));
 					else
-						newShark->addComponent<CSprite>(m_game->assets().getTexture(textureName));
+						newShark->addComponent<CAnimation>(m_game->assets().getAnimation(textureName));
 					newShark->addComponent<CCollision>(40);
 					newShark->getComponent<CTransform>().currentLane = newLane;
 					quantitySpawned++;
