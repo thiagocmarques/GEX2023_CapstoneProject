@@ -302,12 +302,12 @@ void GameEngine::createMenuSettings()
 	m_sceneMap[SceneID::SETT] = menuSettings;
 
 	// add items to scene_settings
-	menuSettings->registerItem(MenuItem::SOUND, "Sound Effects: ");
-	menuSettings->registerItem(MenuItem::MUSIC, "Music: ");
-	menuSettings->registerItem(MenuItem::PLAYER_SUB, "Player Sub: ");
-	menuSettings->registerItem(MenuItem::ENEMY_SUB_1, "Enemy Sub (Bronze): ");
-	menuSettings->registerItem(MenuItem::ENEMY_SUB_2, "Enemy Sub (Orange): ");
-	menuSettings->registerItem(MenuItem::ENEMY_SUB_3, "Enemy Sub (Stealth): ");
+	menuSettings->registerItem(MenuItem::SOUND, "Sound Effects");
+	menuSettings->registerItem(MenuItem::MUSIC, "Music");
+	menuSettings->registerItem(MenuItem::PLAYER_SUB, "Player Sub");
+	menuSettings->registerItem(MenuItem::ENEMY_SUB_1, "");
+	menuSettings->registerItem(MenuItem::ENEMY_SUB_2, "");
+	menuSettings->registerItem(MenuItem::ENEMY_SUB_3, "");
 	menuSettings->registerItem(MenuItem::MENU, "Back");
 }
 

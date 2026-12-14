@@ -43,7 +43,10 @@
     "EnemyBullet2L": "assets/media/sprites/twinBullets02L.png",
     "EnemyBullet3R": "assets/media/sprites/twinBullets03R.png",
     "EnemyBullet3L": "assets/media/sprites/twinBullets03L.png",
+    "EnemySingleBulletR": "assets/media/sprites/singleBulletR.png",
+    "EnemySingleBulletL": "assets/media/sprites/singleBulletL.png",
     "fish": "assets/media/animation/fish.png",
+    "fishL": "assets/media/animation/fishL.png",
     "Sub01L_Anim": "assets/media/animation/submarine01L.png",
     "Sub01R_Anim": "assets/media/animation/submarine01R.png",
     "Sub03L_Anim": "assets/media/animation/submarine03L.png",
@@ -80,6 +83,7 @@
   ],
   "animations": {
     "fish": { "texture": "fish", "speed": 8, "repeats": true },
+    "fishL": { "texture": "fishL", "speed": 8, "repeats": true },
     "Sub01L": { "texture": "Sub01L_Anim", "speed": 18, "repeats": true },
     "Sub01R": { "texture": "Sub01R_Anim", "speed": 18, "repeats": true },
     "Sub03L": { "texture": "Sub03L_Anim", "speed": 14, "repeats": true },

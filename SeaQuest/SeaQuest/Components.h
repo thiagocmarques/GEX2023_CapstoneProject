@@ -168,6 +168,8 @@ struct CGun : public Component {
     bool isFiring{ false };
     int fireRate{ 1 };
     size_t baseBulletType{ 1 };
+    std::string bulletBaseName;
+    float fireOffsetX{ 60.f };
 
     sf::Time countdown{ sf::Time::Zero };
 

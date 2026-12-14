@@ -901,10 +901,13 @@ void Scene_Play::createBullet(NttPtr ntt)
 		}
 		else
 		{
-			xGap = 60.f;
+			const auto& gun = ntt->getComponent<CGun>();
+			xGap = gun.fireOffsetX;
 			nttPos.y += 10.f;
 			speed = ntt->getComponent<CTransform>().vel.x * 1.75f;
-			textureName = "EnemyBullet" + std::to_string(ntt->getComponent<CGun>().baseBulletType);
+			textureName = gun.bulletBaseName.empty()
+				? ("EnemyBullet" + std::to_string(gun.baseBulletType))
+				: gun.bulletBaseName;
 			textureName += facingLeft ? "L" : "R";
 			SoundPlayer::getInstance().play("EnemyShoot");
 		}
@@ -1588,7 +1591,8 @@ void Scene_Play::spawnEnemySubs()
 
 			const auto enabledSubs = m_game->settings().getEnabledEnemySubs();
 			std::uniform_int_distribution<size_t> typeSubIdx(0, enabledSubs.size() - 1);
-			std::string textureName = enabledSubs.at(typeSubIdx(rng)) + (headingLeft ? "L" : "R");
+			std::string subModel = enabledSubs.at(typeSubIdx(rng));
+			std::string textureName = subModel + (headingLeft ? "L" : "R");
 
 			auto newLane = lane + quantitySpawned;
 			while (quantityToSpawn > quantitySpawned) {
@@ -1601,6 +1605,10 @@ void Scene_Play::spawnEnemySubs()
 					nmeSub->addComponent<CCollision>(50);
 					nmeSub->addComponent<CGun>(true);
 					nmeSub->getComponent<CGun>().baseBulletType = typeBullet(rng);
+					if (subModel == "Sub03") {
+						nmeSub->getComponent<CGun>().bulletBaseName = "EnemySingleBullet";
+						nmeSub->getComponent<CGun>().fireOffsetX = 88.f;
+					}
 					nmeSub->getComponent<CTransform>().currentLane = newLane;
 					quantitySpawned++;
 				}
@@ -1618,7 +1626,7 @@ void Scene_Play::spawnSharks()
 {
 	std::uniform_int_distribution spawnTime(1, 1000);
 	std::uniform_int_distribution direction(0, 1);
-	std::uniform_int_distribution typeShark(1, 3);
+	std::uniform_int_distribution typeShark(1, 4);
 
 
 	// changing how many enemies are going to spawn as the games becomes harder
@@ -1645,14 +1653,19 @@ void Scene_Play::spawnSharks()
 			xSpeed *= 1 + ((m_gameLevel - 1) / 10.f);
 			auto yPos = MIN_Y_POSITION + lane * virtualLaneHeight;
 
-			auto textureBaseName = "Shark";
-			std::string textureName = textureBaseName + std::to_string(typeShark(rng));
-			textureName += headingLeft ? "L" : "R";
+			int chosenType = typeShark(rng);
+			std::string textureName;
+			sf::Vector2f vel;
 
-			// The pink fish (Shark3R) swims in a straight horizontal line; sharks swim in waves
-			auto vel = (textureName == "Shark3R")
-				? sf::Vector2f(xSpeed, 0.f)
-				: sf::Vector2f(xSpeed, xSpeed / 2.f);
+			if (chosenType == 4) {
+				// Pink fish swims in a straight horizontal line in both directions
+				textureName = headingLeft ? "fishL" : "fish";
+				vel = sf::Vector2f(xSpeed, 0.f);
+			}
+			else {
+				textureName = "Shark" + std::to_string(chosenType) + (headingLeft ? "L" : "R");
+				vel = sf::Vector2f(xSpeed, xSpeed / 2.f);
+			}
 			auto pos = sf::Vector2f(xPos, yPos);
 			auto rot = 0.f;
 
@@ -1665,11 +1678,7 @@ void Scene_Play::spawnSharks()
 					yPos = MIN_Y_POSITION + newLane * virtualLaneHeight;
 					pos = sf::Vector2f(xPos, yPos);
 					newShark->addComponent<CTransform>(pos, vel, headingLeft);
-					if (textureName == "Shark3R")
-						// replacing the Shark3R by the Big animated FISH
-						newShark->addComponent<CAnimation>(m_game->assets().getAnimation("fish"));
-					else
-						newShark->addComponent<CAnimation>(m_game->assets().getAnimation(textureName));
+					newShark->addComponent<CAnimation>(m_game->assets().getAnimation(textureName));
 					newShark->addComponent<CCollision>(40);
 					newShark->getComponent<CTransform>().currentLane = newLane;
 					quantitySpawned++;
