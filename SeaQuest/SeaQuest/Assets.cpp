@@ -48,12 +48,13 @@ void Assets::loadFromFile(const std::string& path)
     if (config.contains("animations") && config["animations"].is_object()) {
         for (const auto& [name, animCfg] : config["animations"].items()) {
             std::string texture = animCfg.at("texture").get<std::string>();
+            std::string frameSet = animCfg.value("frames", name);
             float speed = animCfg.at("speed").get<float>();
             bool repeat = animCfg.value("repeats", true);
 
             Animation a(name,
                 getTexture(texture),
-                m_frameSets.at(name),
+                m_frameSets.at(frameSet),
                 sf::seconds(1.f / speed),
                 repeat);
 

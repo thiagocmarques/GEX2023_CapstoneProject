@@ -1,0 +1,265 @@
+{
+    "frames":  [
+                   {
+                       "filename":  "Sub05R.png",
+                       "frame":  {
+                                     "x":  0,
+                                     "y":  0,
+                                     "w":  152,
+                                     "h":  83
+                                 },
+                       "rotated":  false,
+                       "trimmed":  false,
+                       "spriteSourceSize":  {
+                                                "x":  0,
+                                                "y":  0,
+                                                "w":  152,
+                                                "h":  83
+                                            },
+                       "sourceSize":  {
+                                          "w":  152,
+                                          "h":  83
+                                      }
+                   },
+                   {
+                       "filename":  "Sub05R.png",
+                       "frame":  {
+                                     "x":  152,
+                                     "y":  0,
+                                     "w":  152,
+                                     "h":  83
+                                 },
+                       "rotated":  false,
+                       "trimmed":  false,
+                       "spriteSourceSize":  {
+                                                "x":  0,
+                                                "y":  0,
+                                                "w":  152,
+                                                "h":  83
+                                            },
+                       "sourceSize":  {
+                                          "w":  152,
+                                          "h":  83
+                                      }
+                   },
+                   {
+                       "filename":  "Sub05R.png",
+                       "frame":  {
+                                     "x":  304,
+                                     "y":  0,
+                                     "w":  152,
+                                     "h":  83
+                                 },
+                       "rotated":  false,
+                       "trimmed":  false,
+                       "spriteSourceSize":  {
+                                                "x":  0,
+                                                "y":  0,
+                                                "w":  152,
+                                                "h":  83
+                                            },
+                       "sourceSize":  {
+                                          "w":  152,
+                                          "h":  83
+                                      }
+                   },
+                   {
+                       "filename":  "Sub05R.png",
+                       "frame":  {
+                                     "x":  456,
+                                     "y":  0,
+                                     "w":  152,
+                                     "h":  83
+                                 },
+                       "rotated":  false,
+                       "trimmed":  false,
+                       "spriteSourceSize":  {
+                                                "x":  0,
+                                                "y":  0,
+                                                "w":  152,
+                                                "h":  83
+                                            },
+                       "sourceSize":  {
+                                          "w":  152,
+                                          "h":  83
+                                      }
+                   },
+                   {
+                       "filename":  "Sub05R.png",
+                       "frame":  {
+                                     "x":  608,
+                                     "y":  0,
+                                     "w":  152,
+                                     "h":  83
+                                 },
+                       "rotated":  false,
+                       "trimmed":  false,
+                       "spriteSourceSize":  {
+                                                "x":  0,
+                                                "y":  0,
+                                                "w":  152,
+                                                "h":  83
+                                            },
+                       "sourceSize":  {
+                                          "w":  152,
+                                          "h":  83
+                                      }
+                   },
+                   {
+                       "filename":  "Sub05R.png",
+                       "frame":  {
+                                     "x":  760,
+                                     "y":  0,
+                                     "w":  152,
+                                     "h":  83
+                                 },
+                       "rotated":  false,
+                       "trimmed":  false,
+                       "spriteSourceSize":  {
+                                                "x":  0,
+                                                "y":  0,
+                                                "w":  152,
+                                                "h":  83
+                                            },
+                       "sourceSize":  {
+                                          "w":  152,
+                                          "h":  83
+                                      }
+                   },
+                   {
+                       "filename":  "Sub05L.png",
+                       "frame":  {
+                                     "x":  0,
+                                     "y":  0,
+                                     "w":  152,
+                                     "h":  83
+                                 },
+                       "rotated":  false,
+                       "trimmed":  false,
+                       "spriteSourceSize":  {
+                                                "x":  0,
+                                                "y":  0,
+                                                "w":  152,
+                                                "h":  83
+                                            },
+                       "sourceSize":  {
+                                          "w":  152,
+                                          "h":  83
+                                      }
+                   },
+                   {
+                       "filename":  "Sub05L.png",
+                       "frame":  {
+                                     "x":  152,
+                                     "y":  0,
+                                     "w":  152,
+                                     "h":  83
+                                 },
+                       "rotated":  false,
+                       "trimmed":  false,
+                       "spriteSourceSize":  {
+                                                "x":  0,
+                                                "y":  0,
+                                                "w":  152,
+                                                "h":  83
+                                            },
+                       "sourceSize":  {
+                                          "w":  152,
+                                          "h":  83
+                                      }
+                   },
+                   {
+                       "filename":  "Sub05L.png",
+                       "frame":  {
+                                     "x":  304,
+                                     "y":  0,
+                                     "w":  152,
+                                     "h":  83
+                                 },
+                       "rotated":  false,
+                       "trimmed":  false,
+                       "spriteSourceSize":  {
+                                                "x":  0,
+                                                "y":  0,
+                                                "w":  152,
+                                                "h":  83
+                                            },
+                       "sourceSize":  {
+                                          "w":  152,
+                                          "h":  83
+                                      }
+                   },
+                   {
+                       "filename":  "Sub05L.png",
+                       "frame":  {
+                                     "x":  456,
+                                     "y":  0,
+                                     "w":  152,
+                                     "h":  83
+                                 },
+                       "rotated":  false,
+                       "trimmed":  false,
+                       "spriteSourceSize":  {
+                                                "x":  0,
+                                                "y":  0,
+                                                "w":  152,
+                                                "h":  83
+                                            },
+                       "sourceSize":  {
+                                          "w":  152,
+                                          "h":  83
+                                      }
+                   },
+                   {
+                       "filename":  "Sub05L.png",
+                       "frame":  {
+                                     "x":  608,
+                                     "y":  0,
+                                     "w":  152,
+                                     "h":  83
+                                 },
+                       "rotated":  false,
+                       "trimmed":  false,
+                       "spriteSourceSize":  {
+                                                "x":  0,
+                                                "y":  0,
+                                                "w":  152,
+                                                "h":  83
+                                            },
+                       "sourceSize":  {
+                                          "w":  152,
+                                          "h":  83
+                                      }
+                   },
+                   {
+                       "filename":  "Sub05L.png",
+                       "frame":  {
+                                     "x":  760,
+                                     "y":  0,
+                                     "w":  152,
+                                     "h":  83
+                                 },
+                       "rotated":  false,
+                       "trimmed":  false,
+                       "spriteSourceSize":  {
+                                                "x":  0,
+                                                "y":  0,
+                                                "w":  152,
+                                                "h":  83
+                                            },
+                       "sourceSize":  {
+                                          "w":  152,
+                                          "h":  83
+                                      }
+                   }
+               ],
+    "meta":  {
+                 "version":  "1.0",
+                 "format":  "RGBA8888",
+                 "size":  {
+                              "w":  912,
+                              "h":  83
+                          },
+                 "scale":  "1"
+             }
+}
