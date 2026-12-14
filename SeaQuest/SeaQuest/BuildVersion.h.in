@@ -1,0 +1,3 @@
+#pragma once
+
+#define SEAQUEST_VERSION_STR "@SEAQUEST_VERSION_FULL@"

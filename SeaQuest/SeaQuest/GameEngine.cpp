@@ -19,6 +19,9 @@
 #include <iostream>
 #include <stdexcept>
 #include "json.h"
+#if __has_include("BuildVersion.h")
+#include "BuildVersion.h"
+#endif
 
 #include "Scene_Menu.h"
 #include "Scene_Settings.h"
@@ -253,6 +256,29 @@ GameSettings& GameEngine::settings()
 const GameSettings& GameEngine::settings() const
 {
 	return m_settings;
+}
+
+std::string GameEngine::getVersionString() const
+{
+#ifdef SEAQUEST_VERSION_STR
+	return std::string("v") + SEAQUEST_VERSION_STR;
+#else
+	return "v1.0.0-dev";
+#endif
+}
+
+void GameEngine::drawBuildVersion()
+{
+	auto windowSize = m_window.getSize();
+	sf::Text versionTxt(getVersionString(), m_assets.getFont("SpecialElite"), 18);
+	versionTxt.setFillColor(sf::Color{ 0, 117, 153 });
+
+	auto bounds = versionTxt.getLocalBounds();
+	versionTxt.setPosition(
+		windowSize.x - bounds.width - bounds.left - 24.f,
+		windowSize.y - bounds.height - bounds.top - 24.f
+	);
+	m_window.draw(versionTxt);
 }
 
 Sptr GameEngine::currentScene()

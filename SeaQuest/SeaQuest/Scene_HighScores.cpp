@@ -334,6 +334,8 @@ void Scene_HighScores::sRender()
 
     m_game->getWindow().draw(author);
     // Project info -----------------------------------------------
+
+    m_game->drawBuildVersion();
 }
 
 void Scene_HighScores::sPassTextEnteredEvent(sf::Event event)

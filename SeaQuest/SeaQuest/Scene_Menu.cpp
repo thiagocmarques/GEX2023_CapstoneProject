@@ -170,6 +170,7 @@ void Scene_Menu::sRender() {
 	m_game->getWindow().draw(author);
 	// Project info -----------------------------------------------
 
+	m_game->drawBuildVersion();
 }
 
 void Scene_Menu::sPassTextEnteredEvent(sf::Event event)

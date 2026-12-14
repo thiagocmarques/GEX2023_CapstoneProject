@@ -324,17 +324,17 @@ void Scene_Settings::sRender()
     const float switchX   = rowLeft + rowW - 84.f;
     const float subIconX  = rowLeft + 150.f;
 
-    // Row vertical centers (cleanly spaced, with section header above Enemy Subs)
+    // Row vertical centers (evenly distributed between title and footer)
     auto getRowLayout = [](MenuItem key, float& outY, float& outH) {
         switch (key) {
-        case MenuItem::SOUND:       outY = 220.f; outH = 58.f; break;
-        case MenuItem::MUSIC:       outY = 290.f; outH = 58.f; break;
-        case MenuItem::PLAYER_SUB:  outY = 384.f; outH = 92.f; break;
-        case MenuItem::ENEMY_SUB_1: outY = 536.f; outH = 74.f; break;
-        case MenuItem::ENEMY_SUB_2: outY = 620.f; outH = 74.f; break;
-        case MenuItem::ENEMY_SUB_3: outY = 704.f; outH = 74.f; break;
+        case MenuItem::SOUND:       outY = 278.f; outH = 58.f; break;
+        case MenuItem::MUSIC:       outY = 350.f; outH = 58.f; break;
+        case MenuItem::PLAYER_SUB:  outY = 446.f; outH = 92.f; break;
+        case MenuItem::ENEMY_SUB_1: outY = 602.f; outH = 74.f; break;
+        case MenuItem::ENEMY_SUB_2: outY = 686.f; outH = 74.f; break;
+        case MenuItem::ENEMY_SUB_3: outY = 770.f; outH = 74.f; break;
         case MenuItem::MENU:
-        default:                    outY = 816.f; outH = 62.f; break;
+        default:                    outY = 876.f; outH = 62.f; break;
         }
     };
 
@@ -346,15 +346,15 @@ void Scene_Settings::sRender()
         secTitle.setOutlineThickness(1.f);
         auto sb = secTitle.getLocalBounds();
         secTitle.setOrigin(sb.left + sb.width / 2.f, sb.top + sb.height / 2.f);
-        secTitle.setPosition(centerX, 466.f);
+        secTitle.setPosition(centerX, 532.f);
 
         sf::RectangleShape leftLine(sf::Vector2f(150.f, 2.f));
         leftLine.setFillColor(sf::Color(255, 255, 255, 160));
-        leftLine.setPosition(rowLeft + 16.f, 466.f);
+        leftLine.setPosition(rowLeft + 16.f, 532.f);
 
         sf::RectangleShape rightLine(sf::Vector2f(150.f, 2.f));
         rightLine.setFillColor(sf::Color(255, 255, 255, 160));
-        rightLine.setPosition(rowLeft + rowW - 166.f, 466.f);
+        rightLine.setPosition(rowLeft + rowW - 166.f, 532.f);
 
         win.draw(leftLine);
         win.draw(rightLine);
@@ -482,6 +482,8 @@ void Scene_Settings::sRender()
     author.setFillColor(sf::Color{ 0, 117, 153 });
     author.setPosition(nbcc.getLocalBounds().width + 5.f, nbcc.getPosition().y + 10.f);
     win.draw(author);
+
+    m_game->drawBuildVersion();
 }
 
 void Scene_Settings::sPassTextEnteredEvent(sf::Event event)

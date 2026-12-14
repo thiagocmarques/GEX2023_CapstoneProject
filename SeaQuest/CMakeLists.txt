@@ -54,6 +54,12 @@ set(SEAQUEST_SOURCES
     SeaQuest/Utilities.cpp
 )
 
+configure_file(
+    "${CMAKE_CURRENT_SOURCE_DIR}/SeaQuest/BuildVersion.h.in"
+    "${CMAKE_CURRENT_BINARY_DIR}/BuildVersion.h"
+    @ONLY
+)
+
 if(WIN32)
     configure_file(
         "${CMAKE_CURRENT_SOURCE_DIR}/SeaQuest/SeaQuest.rc.in"
@@ -67,7 +73,10 @@ endif()
 add_executable(SeaQuest WIN32 ${SEAQUEST_SOURCES})
 
 target_compile_definitions(SeaQuest PRIVATE NOMINMAX)
-target_include_directories(SeaQuest PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/installer")
+target_include_directories(SeaQuest PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/installer"
+    "${CMAKE_CURRENT_BINARY_DIR}"
+)
 
 target_link_libraries(SeaQuest PRIVATE
     sfml-graphics

@@ -88,6 +88,8 @@ public:
     const Assets&           assets() const;
     GameSettings&           settings();
     const GameSettings&     settings() const;
+    std::string             getVersionString() const;
+    void                    drawBuildVersion();
 
 
 };
