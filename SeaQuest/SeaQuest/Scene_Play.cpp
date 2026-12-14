@@ -235,6 +235,10 @@ void Scene_Play::sAdjustDiverTexture()
 void Scene_Play::sAdjustSharkSwimming()
 {
 	for (auto& shark : m_entityManager.getEntities(EntityType::SHARK)) {
+		auto& sharkYVel = shark->getComponent<CTransform>().vel.y;
+		if (sharkYVel == 0.f)
+			continue;
+
 		auto currentLane = shark->getComponent<CTransform>().currentLane;
 		auto initialYPos = MIN_Y_POSITION + currentLane * virtualLaneHeight;
 		float spriteHeight = shark->hasComponent<CAnimation>()
@@ -242,7 +246,6 @@ void Scene_Play::sAdjustSharkSwimming()
 			: shark->getComponent<CSprite>().sprite.getLocalBounds().height;
 		auto maxYSwimmingLength = std::min(spriteHeight, 60.f);
 
-		auto& sharkYVel = shark->getComponent<CTransform>().vel.y;
 		auto sharkYPos = shark->getComponent<CTransform>().pos.y;
 
 		if ((sharkYPos < initialYPos - maxYSwimmingLength)
@@ -1643,13 +1646,16 @@ void Scene_Play::spawnSharks()
 			xSpeed *= 1 + ((m_gameLevel - 1) / 10.f);
 			auto yPos = MIN_Y_POSITION + lane * virtualLaneHeight;
 
-			auto vel = sf::Vector2f(xSpeed, xSpeed / 2.f);
-			auto pos = sf::Vector2f(xPos, yPos);
-			auto rot = 0.f;
-
 			auto textureBaseName = "Shark";
 			std::string textureName = textureBaseName + std::to_string(typeShark(rng));
 			textureName += headingLeft ? "L" : "R";
+
+			// The pink fish (Shark3R) swims in a straight horizontal line; sharks swim in waves
+			auto vel = (textureName == "Shark3R")
+				? sf::Vector2f(xSpeed, 0.f)
+				: sf::Vector2f(xSpeed, xSpeed / 2.f);
+			auto pos = sf::Vector2f(xPos, yPos);
+			auto rot = 0.f;
 
 			auto newLane = lane + quantitySpawned;
 			while (quantityToSpawn > quantitySpawned) {

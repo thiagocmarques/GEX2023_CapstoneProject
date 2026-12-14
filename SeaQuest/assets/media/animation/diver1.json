@@ -5,146 +5,125 @@
                        "frame":  {
                                      "x":  0,
                                      "y":  0,
-                                     "w":  96,
-                                     "h":  89
+                                     "w":  112,
+                                     "h":  93
                                  },
                        "rotated":  false,
                        "trimmed":  false,
                        "spriteSourceSize":  {
                                                 "x":  0,
                                                 "y":  0,
-                                                "w":  96,
-                                                "h":  89
+                                                "w":  112,
+                                                "h":  93
                                             },
                        "sourceSize":  {
-                                          "w":  96,
-                                          "h":  89
+                                          "w":  112,
+                                          "h":  93
                                       }
                    },
                    {
                        "filename":  "Diver1R.png",
                        "frame":  {
-                                     "x":  96,
+                                     "x":  112,
                                      "y":  0,
-                                     "w":  96,
-                                     "h":  89
+                                     "w":  112,
+                                     "h":  93
                                  },
                        "rotated":  false,
                        "trimmed":  false,
                        "spriteSourceSize":  {
                                                 "x":  0,
                                                 "y":  0,
-                                                "w":  96,
-                                                "h":  89
+                                                "w":  112,
+                                                "h":  93
                                             },
                        "sourceSize":  {
-                                          "w":  96,
-                                          "h":  89
+                                          "w":  112,
+                                          "h":  93
                                       }
                    },
                    {
                        "filename":  "Diver1R.png",
                        "frame":  {
-                                     "x":  192,
+                                     "x":  224,
                                      "y":  0,
-                                     "w":  96,
-                                     "h":  89
+                                     "w":  112,
+                                     "h":  93
                                  },
                        "rotated":  false,
                        "trimmed":  false,
                        "spriteSourceSize":  {
                                                 "x":  0,
                                                 "y":  0,
-                                                "w":  96,
-                                                "h":  89
+                                                "w":  112,
+                                                "h":  93
                                             },
                        "sourceSize":  {
-                                          "w":  96,
-                                          "h":  89
+                                          "w":  112,
+                                          "h":  93
                                       }
                    },
                    {
                        "filename":  "Diver1R.png",
                        "frame":  {
-                                     "x":  288,
+                                     "x":  336,
                                      "y":  0,
-                                     "w":  96,
-                                     "h":  89
+                                     "w":  112,
+                                     "h":  93
                                  },
                        "rotated":  false,
                        "trimmed":  false,
                        "spriteSourceSize":  {
                                                 "x":  0,
                                                 "y":  0,
-                                                "w":  96,
-                                                "h":  89
+                                                "w":  112,
+                                                "h":  93
                                             },
                        "sourceSize":  {
-                                          "w":  96,
-                                          "h":  89
+                                          "w":  112,
+                                          "h":  93
                                       }
                    },
                    {
                        "filename":  "Diver1R.png",
                        "frame":  {
-                                     "x":  384,
+                                     "x":  448,
                                      "y":  0,
-                                     "w":  96,
-                                     "h":  89
+                                     "w":  112,
+                                     "h":  93
                                  },
                        "rotated":  false,
                        "trimmed":  false,
                        "spriteSourceSize":  {
                                                 "x":  0,
                                                 "y":  0,
-                                                "w":  96,
-                                                "h":  89
+                                                "w":  112,
+                                                "h":  93
                                             },
                        "sourceSize":  {
-                                          "w":  96,
-                                          "h":  89
+                                          "w":  112,
+                                          "h":  93
                                       }
                    },
                    {
                        "filename":  "Diver1R.png",
                        "frame":  {
-                                     "x":  480,
+                                     "x":  560,
                                      "y":  0,
-                                     "w":  96,
-                                     "h":  89
+                                     "w":  112,
+                                     "h":  93
                                  },
                        "rotated":  false,
                        "trimmed":  false,
                        "spriteSourceSize":  {
                                                 "x":  0,
                                                 "y":  0,
-                                                "w":  96,
-                                                "h":  89
+                                                "w":  112,
+                                                "h":  93
                                             },
                        "sourceSize":  {
-                                          "w":  96,
-                                          "h":  89
-                                      }
-                   },
-                   {
-                       "filename":  "Diver1R.png",
-                       "frame":  {
-                                     "x":  576,
-                                     "y":  0,
-                                     "w":  96,
-                                     "h":  89
-                                 },
-                       "rotated":  false,
-                       "trimmed":  false,
-                       "spriteSourceSize":  {
-                                                "x":  0,
-                                                "y":  0,
-                                                "w":  96,
-                                                "h":  89
-                                            },
-                       "sourceSize":  {
-                                          "w":  96,
-                                          "h":  89
+                                          "w":  112,
+                                          "h":  93
                                       }
                    },
                    {
@@ -152,20 +131,41 @@
                        "frame":  {
                                      "x":  672,
                                      "y":  0,
-                                     "w":  96,
-                                     "h":  89
+                                     "w":  112,
+                                     "h":  93
                                  },
                        "rotated":  false,
                        "trimmed":  false,
                        "spriteSourceSize":  {
                                                 "x":  0,
                                                 "y":  0,
-                                                "w":  96,
-                                                "h":  89
+                                                "w":  112,
+                                                "h":  93
                                             },
                        "sourceSize":  {
-                                          "w":  96,
-                                          "h":  89
+                                          "w":  112,
+                                          "h":  93
+                                      }
+                   },
+                   {
+                       "filename":  "Diver1R.png",
+                       "frame":  {
+                                     "x":  784,
+                                     "y":  0,
+                                     "w":  112,
+                                     "h":  93
+                                 },
+                       "rotated":  false,
+                       "trimmed":  false,
+                       "spriteSourceSize":  {
+                                                "x":  0,
+                                                "y":  0,
+                                                "w":  112,
+                                                "h":  93
+                                            },
+                       "sourceSize":  {
+                                          "w":  112,
+                                          "h":  93
                                       }
                    },
                    {
@@ -173,146 +173,125 @@
                        "frame":  {
                                      "x":  0,
                                      "y":  0,
-                                     "w":  96,
-                                     "h":  89
+                                     "w":  112,
+                                     "h":  93
                                  },
                        "rotated":  false,
                        "trimmed":  false,
                        "spriteSourceSize":  {
                                                 "x":  0,
                                                 "y":  0,
-                                                "w":  96,
-                                                "h":  89
+                                                "w":  112,
+                                                "h":  93
                                             },
                        "sourceSize":  {
-                                          "w":  96,
-                                          "h":  89
+                                          "w":  112,
+                                          "h":  93
                                       }
                    },
                    {
                        "filename":  "Diver1L.png",
                        "frame":  {
-                                     "x":  96,
+                                     "x":  112,
                                      "y":  0,
-                                     "w":  96,
-                                     "h":  89
+                                     "w":  112,
+                                     "h":  93
                                  },
                        "rotated":  false,
                        "trimmed":  false,
                        "spriteSourceSize":  {
                                                 "x":  0,
                                                 "y":  0,
-                                                "w":  96,
-                                                "h":  89
+                                                "w":  112,
+                                                "h":  93
                                             },
                        "sourceSize":  {
-                                          "w":  96,
-                                          "h":  89
+                                          "w":  112,
+                                          "h":  93
                                       }
                    },
                    {
                        "filename":  "Diver1L.png",
                        "frame":  {
-                                     "x":  192,
+                                     "x":  224,
                                      "y":  0,
-                                     "w":  96,
-                                     "h":  89
+                                     "w":  112,
+                                     "h":  93
                                  },
                        "rotated":  false,
                        "trimmed":  false,
                        "spriteSourceSize":  {
                                                 "x":  0,
                                                 "y":  0,
-                                                "w":  96,
-                                                "h":  89
+                                                "w":  112,
+                                                "h":  93
                                             },
                        "sourceSize":  {
-                                          "w":  96,
-                                          "h":  89
+                                          "w":  112,
+                                          "h":  93
                                       }
                    },
                    {
                        "filename":  "Diver1L.png",
                        "frame":  {
-                                     "x":  288,
+                                     "x":  336,
                                      "y":  0,
-                                     "w":  96,
-                                     "h":  89
+                                     "w":  112,
+                                     "h":  93
                                  },
                        "rotated":  false,
                        "trimmed":  false,
                        "spriteSourceSize":  {
                                                 "x":  0,
                                                 "y":  0,
-                                                "w":  96,
-                                                "h":  89
+                                                "w":  112,
+                                                "h":  93
                                             },
                        "sourceSize":  {
-                                          "w":  96,
-                                          "h":  89
+                                          "w":  112,
+                                          "h":  93
                                       }
                    },
                    {
                        "filename":  "Diver1L.png",
                        "frame":  {
-                                     "x":  384,
+                                     "x":  448,
                                      "y":  0,
-                                     "w":  96,
-                                     "h":  89
+                                     "w":  112,
+                                     "h":  93
                                  },
                        "rotated":  false,
                        "trimmed":  false,
                        "spriteSourceSize":  {
                                                 "x":  0,
                                                 "y":  0,
-                                                "w":  96,
-                                                "h":  89
+                                                "w":  112,
+                                                "h":  93
                                             },
                        "sourceSize":  {
-                                          "w":  96,
-                                          "h":  89
+                                          "w":  112,
+                                          "h":  93
                                       }
                    },
                    {
                        "filename":  "Diver1L.png",
                        "frame":  {
-                                     "x":  480,
+                                     "x":  560,
                                      "y":  0,
-                                     "w":  96,
-                                     "h":  89
+                                     "w":  112,
+                                     "h":  93
                                  },
                        "rotated":  false,
                        "trimmed":  false,
                        "spriteSourceSize":  {
                                                 "x":  0,
                                                 "y":  0,
-                                                "w":  96,
-                                                "h":  89
+                                                "w":  112,
+                                                "h":  93
                                             },
                        "sourceSize":  {
-                                          "w":  96,
-                                          "h":  89
-                                      }
-                   },
-                   {
-                       "filename":  "Diver1L.png",
-                       "frame":  {
-                                     "x":  576,
-                                     "y":  0,
-                                     "w":  96,
-                                     "h":  89
-                                 },
-                       "rotated":  false,
-                       "trimmed":  false,
-                       "spriteSourceSize":  {
-                                                "x":  0,
-                                                "y":  0,
-                                                "w":  96,
-                                                "h":  89
-                                            },
-                       "sourceSize":  {
-                                          "w":  96,
-                                          "h":  89
+                                          "w":  112,
+                                          "h":  93
                                       }
                    },
                    {
@@ -320,20 +299,41 @@
                        "frame":  {
                                      "x":  672,
                                      "y":  0,
-                                     "w":  96,
-                                     "h":  89
+                                     "w":  112,
+                                     "h":  93
                                  },
                        "rotated":  false,
                        "trimmed":  false,
                        "spriteSourceSize":  {
                                                 "x":  0,
                                                 "y":  0,
-                                                "w":  96,
-                                                "h":  89
+                                                "w":  112,
+                                                "h":  93
                                             },
                        "sourceSize":  {
-                                          "w":  96,
-                                          "h":  89
+                                          "w":  112,
+                                          "h":  93
+                                      }
+                   },
+                   {
+                       "filename":  "Diver1L.png",
+                       "frame":  {
+                                     "x":  784,
+                                     "y":  0,
+                                     "w":  112,
+                                     "h":  93
+                                 },
+                       "rotated":  false,
+                       "trimmed":  false,
+                       "spriteSourceSize":  {
+                                                "x":  0,
+                                                "y":  0,
+                                                "w":  112,
+                                                "h":  93
+                                            },
+                       "sourceSize":  {
+                                          "w":  112,
+                                          "h":  93
                                       }
                    }
                ],
@@ -341,8 +341,8 @@
                  "version":  "1.0",
                  "format":  "RGBA8888",
                  "size":  {
-                              "w":  768,
-                              "h":  89
+                              "w":  896,
+                              "h":  93
                           },
                  "scale":  "1"
              }

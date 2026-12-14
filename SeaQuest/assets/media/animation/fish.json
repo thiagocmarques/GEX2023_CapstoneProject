@@ -5,272 +5,272 @@
                        "frame":  {
                                      "x":  0,
                                      "y":  0,
-                                     "w":  150,
-                                     "h":  118
+                                     "w":  102,
+                                     "h":  80
                                  },
                        "rotated":  false,
                        "trimmed":  false,
                        "spriteSourceSize":  {
                                                 "x":  0,
                                                 "y":  0,
-                                                "w":  150,
-                                                "h":  118
+                                                "w":  102,
+                                                "h":  80
                                             },
                        "sourceSize":  {
-                                          "w":  150,
-                                          "h":  118
+                                          "w":  102,
+                                          "h":  80
                                       }
                    },
                    {
                        "filename":  "fish.png",
                        "frame":  {
-                                     "x":  150,
+                                     "x":  102,
                                      "y":  0,
-                                     "w":  150,
-                                     "h":  118
+                                     "w":  102,
+                                     "h":  80
                                  },
                        "rotated":  false,
                        "trimmed":  false,
                        "spriteSourceSize":  {
                                                 "x":  0,
                                                 "y":  0,
-                                                "w":  150,
-                                                "h":  118
+                                                "w":  102,
+                                                "h":  80
                                             },
                        "sourceSize":  {
-                                          "w":  150,
-                                          "h":  118
+                                          "w":  102,
+                                          "h":  80
                                       }
                    },
                    {
                        "filename":  "fish.png",
                        "frame":  {
-                                     "x":  300,
+                                     "x":  204,
                                      "y":  0,
-                                     "w":  150,
-                                     "h":  118
+                                     "w":  102,
+                                     "h":  80
                                  },
                        "rotated":  false,
                        "trimmed":  false,
                        "spriteSourceSize":  {
                                                 "x":  0,
                                                 "y":  0,
-                                                "w":  150,
-                                                "h":  118
+                                                "w":  102,
+                                                "h":  80
                                             },
                        "sourceSize":  {
-                                          "w":  150,
-                                          "h":  118
+                                          "w":  102,
+                                          "h":  80
                                       }
                    },
                    {
                        "filename":  "fish.png",
                        "frame":  {
-                                     "x":  450,
+                                     "x":  306,
                                      "y":  0,
-                                     "w":  150,
-                                     "h":  118
+                                     "w":  102,
+                                     "h":  80
                                  },
                        "rotated":  false,
                        "trimmed":  false,
                        "spriteSourceSize":  {
                                                 "x":  0,
                                                 "y":  0,
-                                                "w":  150,
-                                                "h":  118
+                                                "w":  102,
+                                                "h":  80
                                             },
                        "sourceSize":  {
-                                          "w":  150,
-                                          "h":  118
+                                          "w":  102,
+                                          "h":  80
                                       }
                    },
                    {
                        "filename":  "fish.png",
                        "frame":  {
-                                     "x":  600,
+                                     "x":  408,
                                      "y":  0,
-                                     "w":  150,
-                                     "h":  118
+                                     "w":  102,
+                                     "h":  80
                                  },
                        "rotated":  false,
                        "trimmed":  false,
                        "spriteSourceSize":  {
                                                 "x":  0,
                                                 "y":  0,
-                                                "w":  150,
-                                                "h":  118
+                                                "w":  102,
+                                                "h":  80
                                             },
                        "sourceSize":  {
-                                          "w":  150,
-                                          "h":  118
+                                          "w":  102,
+                                          "h":  80
                                       }
                    },
                    {
                        "filename":  "fish.png",
                        "frame":  {
-                                     "x":  750,
+                                     "x":  510,
                                      "y":  0,
-                                     "w":  150,
-                                     "h":  118
+                                     "w":  102,
+                                     "h":  80
                                  },
                        "rotated":  false,
                        "trimmed":  false,
                        "spriteSourceSize":  {
                                                 "x":  0,
                                                 "y":  0,
-                                                "w":  150,
-                                                "h":  118
+                                                "w":  102,
+                                                "h":  80
                                             },
                        "sourceSize":  {
-                                          "w":  150,
-                                          "h":  118
+                                          "w":  102,
+                                          "h":  80
                                       }
                    },
                    {
                        "filename":  "fish.png",
                        "frame":  {
-                                     "x":  900,
+                                     "x":  612,
                                      "y":  0,
-                                     "w":  150,
-                                     "h":  118
+                                     "w":  102,
+                                     "h":  80
                                  },
                        "rotated":  false,
                        "trimmed":  false,
                        "spriteSourceSize":  {
                                                 "x":  0,
                                                 "y":  0,
-                                                "w":  150,
-                                                "h":  118
+                                                "w":  102,
+                                                "h":  80
                                             },
                        "sourceSize":  {
-                                          "w":  150,
-                                          "h":  118
+                                          "w":  102,
+                                          "h":  80
                                       }
                    },
                    {
                        "filename":  "fish.png",
                        "frame":  {
-                                     "x":  1050,
+                                     "x":  714,
                                      "y":  0,
-                                     "w":  150,
-                                     "h":  118
+                                     "w":  102,
+                                     "h":  80
                                  },
                        "rotated":  false,
                        "trimmed":  false,
                        "spriteSourceSize":  {
                                                 "x":  0,
                                                 "y":  0,
-                                                "w":  150,
-                                                "h":  118
+                                                "w":  102,
+                                                "h":  80
                                             },
                        "sourceSize":  {
-                                          "w":  150,
-                                          "h":  118
+                                          "w":  102,
+                                          "h":  80
                                       }
                    },
                    {
                        "filename":  "fish.png",
                        "frame":  {
-                                     "x":  1200,
+                                     "x":  816,
                                      "y":  0,
-                                     "w":  150,
-                                     "h":  118
+                                     "w":  102,
+                                     "h":  80
                                  },
                        "rotated":  false,
                        "trimmed":  false,
                        "spriteSourceSize":  {
                                                 "x":  0,
                                                 "y":  0,
-                                                "w":  150,
-                                                "h":  118
+                                                "w":  102,
+                                                "h":  80
                                             },
                        "sourceSize":  {
-                                          "w":  150,
-                                          "h":  118
+                                          "w":  102,
+                                          "h":  80
                                       }
                    },
                    {
                        "filename":  "fish.png",
                        "frame":  {
-                                     "x":  1350,
+                                     "x":  918,
                                      "y":  0,
-                                     "w":  150,
-                                     "h":  118
+                                     "w":  102,
+                                     "h":  80
                                  },
                        "rotated":  false,
                        "trimmed":  false,
                        "spriteSourceSize":  {
                                                 "x":  0,
                                                 "y":  0,
-                                                "w":  150,
-                                                "h":  118
+                                                "w":  102,
+                                                "h":  80
                                             },
                        "sourceSize":  {
-                                          "w":  150,
-                                          "h":  118
+                                          "w":  102,
+                                          "h":  80
                                       }
                    },
                    {
                        "filename":  "fish.png",
                        "frame":  {
-                                     "x":  1500,
+                                     "x":  1020,
                                      "y":  0,
-                                     "w":  150,
-                                     "h":  118
+                                     "w":  102,
+                                     "h":  80
                                  },
                        "rotated":  false,
                        "trimmed":  false,
                        "spriteSourceSize":  {
                                                 "x":  0,
                                                 "y":  0,
-                                                "w":  150,
-                                                "h":  118
+                                                "w":  102,
+                                                "h":  80
                                             },
                        "sourceSize":  {
-                                          "w":  150,
-                                          "h":  118
+                                          "w":  102,
+                                          "h":  80
                                       }
                    },
                    {
                        "filename":  "fish.png",
                        "frame":  {
-                                     "x":  1650,
+                                     "x":  1122,
                                      "y":  0,
-                                     "w":  150,
-                                     "h":  118
+                                     "w":  102,
+                                     "h":  80
                                  },
                        "rotated":  false,
                        "trimmed":  false,
                        "spriteSourceSize":  {
                                                 "x":  0,
                                                 "y":  0,
-                                                "w":  150,
-                                                "h":  118
+                                                "w":  102,
+                                                "h":  80
                                             },
                        "sourceSize":  {
-                                          "w":  150,
-                                          "h":  118
+                                          "w":  102,
+                                          "h":  80
                                       }
                    },
                    {
                        "filename":  "fish.png",
                        "frame":  {
-                                     "x":  1800,
+                                     "x":  1224,
                                      "y":  0,
-                                     "w":  150,
-                                     "h":  118
+                                     "w":  102,
+                                     "h":  80
                                  },
                        "rotated":  false,
                        "trimmed":  false,
                        "spriteSourceSize":  {
                                                 "x":  0,
                                                 "y":  0,
-                                                "w":  150,
-                                                "h":  118
+                                                "w":  102,
+                                                "h":  80
                                             },
                        "sourceSize":  {
-                                          "w":  150,
-                                          "h":  118
+                                          "w":  102,
+                                          "h":  80
                                       }
                    }
                ],
@@ -279,8 +279,8 @@
                  "image":  "fish.png",
                  "format":  "RGBA8888",
                  "size":  {
-                              "w":  1950,
-                              "h":  118
+                              "w":  1326,
+                              "h":  80
                           },
                  "scale":  "1"
              }
