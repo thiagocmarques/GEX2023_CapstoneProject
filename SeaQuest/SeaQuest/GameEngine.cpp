@@ -34,6 +34,12 @@ GameEngine::GameEngine(const std::string& configPath)
 	init(configPath);
 
 	m_assets.loadFromFile(configPath);
+	m_settings.load();
+
+	if (SoundPlayer::getInstance().isEnabled() != m_settings.soundEnabled)
+		SoundPlayer::getInstance().toggleEnabled();
+	if (MusicPlayer::getInstance().isEnabled() != m_settings.musicEnabled)
+		MusicPlayer::getInstance().toggleEnabled();
 	
 	sf::VideoMode desktop = sf::VideoMode::getDesktopMode();
 	if (desktop.getDesktopMode() == sf::VideoMode(m_windowSize.x, m_windowSize.y))
@@ -239,6 +245,16 @@ const Assets& GameEngine::assets() const
 	return m_assets;
 }
 
+GameSettings& GameEngine::settings()
+{
+	return m_settings;
+}
+
+const GameSettings& GameEngine::settings() const
+{
+	return m_settings;
+}
+
 Sptr GameEngine::currentScene()
 {
 	return m_sceneMap.at(m_currentScene);
@@ -286,8 +302,12 @@ void GameEngine::createMenuSettings()
 	m_sceneMap[SceneID::SETT] = menuSettings;
 
 	// add items to scene_settings
-	menuSettings->registerItem(MenuItem::SOUND, "Toggle Sound Effects: ");
-	menuSettings->registerItem(MenuItem::MUSIC, "Toggle Music: ");
+	menuSettings->registerItem(MenuItem::SOUND, "Sound Effects: ");
+	menuSettings->registerItem(MenuItem::MUSIC, "Music: ");
+	menuSettings->registerItem(MenuItem::PLAYER_SUB, "Player Sub: ");
+	menuSettings->registerItem(MenuItem::ENEMY_SUB_1, "Enemy Sub (Bronze): ");
+	menuSettings->registerItem(MenuItem::ENEMY_SUB_2, "Enemy Sub (Orange): ");
+	menuSettings->registerItem(MenuItem::ENEMY_SUB_3, "Enemy Sub (Stealth): ");
 	menuSettings->registerItem(MenuItem::MENU, "Back");
 }
 

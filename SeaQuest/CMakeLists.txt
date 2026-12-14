@@ -41,6 +41,7 @@ set(SEAQUEST_SOURCES
     SeaQuest/Entity.cpp
     SeaQuest/EntityManager.cpp
     SeaQuest/GameEngine.cpp
+    SeaQuest/GameSettings.cpp
     SeaQuest/HighScore.cpp
     SeaQuest/MusicPlayer.cpp
     SeaQuest/Scene.cpp

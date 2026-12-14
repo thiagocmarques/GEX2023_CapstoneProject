@@ -201,7 +201,7 @@ void Scene_Play::sAdjustPlayerTexture()
 			if (isHeadingLeft != tfmHeadingLeft) { // change the animation only if the direction has changed 
 				tfmHeadingLeft = isHeadingLeft;
 
-				std::string animName = tfmHeadingLeft ? "Sub01L" : "Sub01R";
+				std::string animName = m_game->settings().playerSub + (tfmHeadingLeft ? "L" : "R");
 				m_player->addComponent<CAnimation>(m_game->assets().getAnimation(animName));
 			}
 		}
@@ -387,7 +387,7 @@ void Scene_Play::sDrawScore()
 
 	// drawing the life counter sub ico
 	sf::Sprite subIcon;
-	subIcon.setTexture(m_game->assets().getTexture("SubMini"));
+	subIcon.setTexture(m_game->assets().getTexture(m_game->settings().getPlayerMiniTextureName()));
 	centerOrigin(subIcon);
 
 	auto subPos = titleTxt.getPosition();
@@ -1507,7 +1507,7 @@ void Scene_Play::spawnPlayer()
 		sf::Vector2f(0.f, 0.f),
 		0, 0);
 
-	m_player->addComponent<CAnimation>(m_game->assets().getAnimation("Sub01L"));
+	m_player->addComponent<CAnimation>(m_game->assets().getAnimation(m_game->settings().playerSub + "L"));
 	auto playerWidth = m_player->getComponent<CAnimation>().animation.getSprite().getLocalBounds().width;
 	m_player->addComponent<CCollision>(playerWidth / 2.f * 0.65f);	// 65% of player texture width
 	m_player->addComponent<CInput>();
@@ -1558,7 +1558,6 @@ void Scene_Play::spawnEnemySubs()
 {
 	std::uniform_int_distribution spawnTime(1, 1000);
 	std::uniform_int_distribution direction(0, 1);
-	std::uniform_int_distribution typeSub(1, 2);
 	std::uniform_int_distribution typeBullet(1, 3);
 
 	// changing how many enemies are going to spawn as the games becomes harder
@@ -1587,9 +1586,9 @@ void Scene_Play::spawnEnemySubs()
 			auto pos = sf::Vector2f(xPos, yPos);
 			auto rot = 0.f;
 
-			auto textureBaseName = "EnemySub";
-			std::string textureName = textureBaseName + std::to_string(typeSub(rng));
-			textureName += headingLeft ? "L" : "R";
+			const auto enabledSubs = m_game->settings().getEnabledEnemySubs();
+			std::uniform_int_distribution<size_t> typeSubIdx(0, enabledSubs.size() - 1);
+			std::string textureName = enabledSubs.at(typeSubIdx(rng)) + (headingLeft ? "L" : "R");
 
 			auto newLane = lane + quantitySpawned;
 			while (quantityToSpawn > quantitySpawned) {
@@ -1724,13 +1723,14 @@ void Scene_Play::loadInitialTextures()
 	wavesSprite.setOrigin(0.f, 0.f);
 
 
-	// loading player dead textures
-	deadSubTxtreMap[0] = m_game->assets().getTexture("Sub01La");
-	deadSubTxtreMap[1] = m_game->assets().getTexture("Sub01Lb");
-	deadSubTxtreMap[2] = m_game->assets().getTexture("Sub01Lc");
-	deadSubTxtreMap[3] = m_game->assets().getTexture("Sub01Ra");
-	deadSubTxtreMap[4] = m_game->assets().getTexture("Sub01Rb");
-	deadSubTxtreMap[5] = m_game->assets().getTexture("Sub01Rc");
+	// loading player dead textures matching selected submarine
+	const std::string& subBase = m_game->settings().playerSub;
+	deadSubTxtreMap[0] = m_game->assets().getTexture(subBase + "La");
+	deadSubTxtreMap[1] = m_game->assets().getTexture(subBase + "Lb");
+	deadSubTxtreMap[2] = m_game->assets().getTexture(subBase + "Lc");
+	deadSubTxtreMap[3] = m_game->assets().getTexture(subBase + "Ra");
+	deadSubTxtreMap[4] = m_game->assets().getTexture(subBase + "Rb");
+	deadSubTxtreMap[5] = m_game->assets().getTexture(subBase + "Rc");
 
 }
 

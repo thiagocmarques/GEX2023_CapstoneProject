@@ -14,7 +14,12 @@
 
 enum class SceneID { NONE, MENU, PLAY, HIGHSCR, SETT};
 
-enum class MenuItem { NONE, PLAY, HIGHSCR, SETT, QUIT, SOUND, MUSIC, MENU };
+enum class MenuItem {
+    NONE, PLAY, HIGHSCR, SETT, QUIT,
+    SOUND, MUSIC,
+    PLAYER_SUB, ENEMY_SUB_1, ENEMY_SUB_2, ENEMY_SUB_3,
+    MENU
+};
 
 enum class ActionName {
     NONE, PAUSE, QUIT, BACK, LEFT, RIGHT, UP,

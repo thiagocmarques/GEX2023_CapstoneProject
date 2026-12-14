@@ -16,6 +16,7 @@
 
 #include "EntityManager.h"
 #include "Assets.h"
+#include "GameSettings.h"
 
 #include <map>
 #include <string>
@@ -40,6 +41,7 @@ private:
     SceneID                 m_currentScene;
     SceneID                 m_lastScene;
     Assets                  m_assets;
+    GameSettings            m_settings;
 
     // maps
     SceneMap                m_sceneMap;     
@@ -84,6 +86,8 @@ public:
     void                    quitLevel();
     void                    backLevel();
     const Assets&           assets() const;
+    GameSettings&           settings();
+    const GameSettings&     settings() const;
 
 
 };
